@@ -200,42 +200,43 @@
   <header class="project-head">
     <div><a class="project-owner" href="https://alubanana.github.io/en/">Annan Chen</a>
       <h1 data-zh="英雄联盟 BP 预演">League of Legends Draft Rehearsal</h1>
-      <p class="muted" data-zh="用赛前比赛记录和候选排序，重走 2026 全球总决赛的最后一选。">Replay a Worlds 2026 draft decision with a timed board and an explainable champion ranking.</p>
+      <p class="muted" data-zh="2026 全球总决赛 · BLG 对 GEN">Worlds 2026 final · BLG vs. Gen.G</p>
     </div>
     <button id="language" type="button" aria-label="Switch language">中文</button>
   </header>
   <nav class="project-nav" aria-label="Project sections">
-    <a href="#replay" data-zh="复盘对比">Replay comparison</a>
-    <a href="#demo" data-zh="演示">Demo</a>
+    <a id="portfolioLink" href="https://alubanana.github.io/en/projects/league-of-legends/" data-zh="为什么做这个项目">The story behind the board</a>
+    <a href="#replay" data-zh="决赛复盘">Replay comparison</a>
+    <a href="#demo" data-zh="选禁练习">Demo</a>
     <a href="#method" data-zh="算法">Algorithm</a>
-    <a href="#background" data-zh="项目沿革">Background</a>
-    <a href="#reproduce" data-zh="复现">Reproduce</a>
+    <a href="#background" data-zh="项目背景">Background</a>
+    <a href="#reproduce" data-zh="源码与数据">Reproduce</a>
     <a href="https://github.com/alubanana/League_of_League_Ban_Pick_Analysis" data-zh="原项目仓库">Original repository</a>
   </nav>
   <section id="replay" class="panel replay-section" aria-labelledby="replayTitle">
-    <div class="section-heading"><h2 id="replayTitle" data-zh="BP 分支复盘">Draft branch comparison</h2><span class="muted" id="reviewScope"></span></div>
+    <div class="section-heading"><h2 id="replayTitle" data-zh="决赛选禁复盘">Draft branch comparison</h2><span class="muted" id="reviewScope"></span></div>
     <div class="review-controls">
       <label><span data-zh="决赛场次">Final game</span><select id="reviewGame"></select></label>
-      <label><span data-zh="实际禁选节点">Draft decision</span><select id="reviewDecision"></select></label>
-      <label class="review-search"><span data-zh="查找替换英雄">Find an alternative</span><input id="reviewSearch" type="search" placeholder="English or Chinese name"></label>
-      <label class="review-alternative"><span data-zh="B · 合法替换">B · Legal alternative</span><select id="reviewAlternative"></select></label>
-      <button id="reviewReset" type="button" data-zh="重置对比">Reset comparison</button>
+      <label><span data-zh="第几手">Draft decision</span><select id="reviewDecision"></select></label>
+      <label class="review-search"><span data-zh="搜索英雄">Find an alternative</span><input id="reviewSearch" type="search" placeholder="English or Chinese name"></label>
+      <label class="review-alternative"><span data-zh="B · 换一个英雄">B · Legal alternative</span><select id="reviewAlternative"></select></label>
+      <button id="reviewReset" type="button" data-zh="重置">Reset comparison</button>
     </div>
-    <div class="review-context"><span id="reviewContext"></span><a id="reviewSource" target="_blank" rel="noopener" data-zh="比赛选禁来源">Draft source</a></div>
+    <div class="review-context"><span id="reviewContext"></span><a id="reviewSource" target="_blank" rel="noopener" data-zh="本局选禁记录">Draft source</a></div>
     <p id="reviewNotice" class="review-notice" role="status" aria-live="polite"></p>
     <div class="review-comparison"><section id="reviewA" class="review-branch" aria-label="A: recorded move"></section><section id="reviewB" class="review-branch" aria-label="B: alternative move"></section></div>
     <section class="review-evidence" aria-labelledby="reviewEvidenceTitle"><div class="section-heading"><h3 id="reviewEvidenceTitle"></h3><span class="muted" id="reviewEvidenceScope"></span></div><div id="reviewEvidence"></div></section>
   </section>
   <section id="demo" aria-labelledby="demoTitle">
     <div class="section-heading">
-      <h2 id="demoTitle" data-zh="交互演示">Interactive demo</h2>
-      <div class="demo-heading-actions"><span class="muted" id="dataStatus"></span><button id="playAgainst" class="primary" data-zh="从空白局对练">Play vs model</button></div>
+      <h2 id="demoTitle" data-zh="选禁练习">Interactive demo</h2>
+      <div class="demo-heading-actions"><span class="muted" id="dataStatus"></span><button id="playAgainst" class="primary" data-zh="开新局，和模型对练">Play vs model</button></div>
     </div>
     <div class="toolbar">
       <label><span data-zh="场景">Scenario</span><select id="scene"><option value="free" data-zh="自由预演">Free draft</option></select></label>
       <label><span data-zh="操控战队">Play as</span><select id="playerSide"><option value="manual" data-zh="手动操作双方">Both teams manually</option><option value="BLG">BLG</option><option value="GEN">GEN</option></select></label>
       <label><span data-zh="赛制">Series</span><select id="bestOf"><option value="1">BO1</option><option value="3">BO3</option><option value="5" selected>BO5</option></select></label>
-      <label><span data-zh="已选英雄限制">Previous picks</span><select id="policy"><option value="none" data-zh="每局重置">Reset each game</option><option value="own_team" data-zh="本队已选禁用">Lock own picks</option><option value="all_teams" data-zh="双方已选禁用">Lock both teams' picks</option></select></label>
+      <label><span data-zh="已选英雄限制">Previous picks</span><select id="policy"><option value="none" data-zh="每局重置">Reset each game</option><option value="own_team" data-zh="本队不能再选用过的英雄">Lock own picks</option><option value="all_teams" data-zh="双方都不能再选用过的英雄">Lock both teams' picks</option></select></label>
       <label><span data-zh="先选方">First pick</span><select id="first"><option>BLG</option><option>GEN</option></select></label>
       <label><span data-zh="蓝方">Blue side</span><select id="blue"><option>BLG</option><option>GEN</option></select></label>
       <label><span data-zh="训练计时（秒）">Practice timer (s)</span><input id="budget" type="number" min="5" max="180" value="30"></label>
@@ -251,15 +252,15 @@
         </div>
         <div class="actions draft-actions">
           <button class="primary icon-button" id="timer"><span class="ui-icon" id="timerIcon" data-icon="play" aria-hidden="true"></span><span id="timerLabel">Start timer</span></button>
-          <button class="icon-button" id="retry"><span class="ui-icon" data-icon="retry" aria-hidden="true"></span><span data-zh="重试当前手">Retry turn</span></button>
+          <button class="icon-button" id="retry"><span class="ui-icon" data-icon="retry" aria-hidden="true"></span><span data-zh="重试这一手">Retry turn</span></button>
           <button class="icon-button" id="undo"><span class="ui-icon" data-icon="undo" aria-hidden="true"></span><span data-zh="撤回">Undo</span></button>
           <button class="icon-button" id="export"><span class="ui-icon" data-icon="download" aria-hidden="true"></span><span data-zh="导出 BP">Export draft</span></button>
-          <span id="finish" hidden><select id="winner" aria-label="Game winner"><option>BLG</option><option>GEN</option></select><button id="nextGame" data-zh="记录胜方并继续">Record winner</button></span>
+          <span id="finish" hidden><select id="winner" aria-label="Game winner"><option>BLG</option><option>GEN</option></select><button id="nextGame" data-zh="记下胜方，进入下一局">Record winner</button></span>
         </div>
         <section class="forecast" id="forecast" aria-labelledby="forecastTitle" hidden>
           <div class="forecast-head"><div><h2 id="forecastTitle"></h2><p id="forecastRoster" class="muted"></p></div>
             <div class="forecast-controls"><button id="modelMove" class="primary" type="button" hidden></button>
-              <label class="auto-control"><input type="checkbox" id="autoOpponent"><span data-zh="自动走对手回合">Auto-play opponent</span></label></div>
+              <label class="auto-control"><input type="checkbox" id="autoOpponent"><span data-zh="对手自动选禁">Auto-play opponent</span></label></div>
           </div>
           <div id="forecastList" class="forecast-list"></div>
           <p id="forecastOther" class="muted forecast-other"></p>
@@ -268,7 +269,7 @@
         <div class="filters">
           <label><span data-zh="英雄">Champion</span><input type="search" id="search" placeholder="English or Chinese name"></label>
           <label><span data-zh="历史位置">Observed role</span><select id="role"><option value="" data-zh="全部位置">All roles</option><option value="top" data-zh="上路">Top</option><option value="jungle" data-zh="打野">Jungle</option><option value="mid" data-zh="中路">Mid</option><option value="bot" data-zh="下路">Bot</option><option value="support" data-zh="辅助">Support</option></select></label>
-          <label><span data-zh="排序">Sort</span><select id="sort"><option value="priority" data-zh="Worlds证据分">Worlds priority</option><option value="probability" data-zh="下一手概率">Next-move probability</option><option value="presence" data-zh="Worlds禁选次数">Worlds presence</option><option value="picks" data-zh="Worlds选用次数">Worlds picks</option><option value="alphabetical" data-zh="英文名称">English name</option></select></label>
+          <label><span data-zh="排序">Sort</span><select id="sort"><option value="priority" data-zh="世界赛选禁评分">Worlds priority</option><option value="probability" data-zh="下一手概率">Next-move probability</option><option value="presence" data-zh="世界赛选禁次数">Worlds presence</option><option value="picks" data-zh="世界赛选用次数">Worlds picks</option><option value="alphabetical" data-zh="英文名称">English name</option></select></label>
         </div>
         <div class="row source-meta"><span id="poolMeta"></span><span id="latency"></span></div>
         <div class="pool" id="pool"></div>
@@ -282,41 +283,41 @@
   <article class="project-readme">
     <section id="method">
       <h2 data-zh="下一手预测模型">Next-move model</h2>
-      <p data-zh="对练模式每手重新计算。模型用过去比赛的版本、战队和选手记录，以及这一手之前的选禁局面，为所有当前可选英雄估算下一手概率。对手按这个分布抽取一步。">Each turn updates the forecast using earlier patch, team and player history and the draft so far. Probabilities cover all currently available champions. The simulated opponent samples a move from that distribution.</p>
+      <p data-zh="每选或禁一个英雄，模型都会重新估计下一手。它参考当前版本、两队和选手以往的比赛，以及这一局已经选禁的英雄。和模型对练时，概率越高的英雄越容易被它选中。">Each turn updates the forecast using earlier patch, team and player history and the draft so far. Probabilities cover all currently available champions. The simulated opponent samples a move from that distribution.</p>
       <div id="modelEvaluation"></div>
       <section id="proEvaluation" class="pro-evaluation">
-<h3 data-zh="扩展职业赛数据回测">Expanded professional-data backtest</h3>
-<p data-zh="页面预测使用扩展职业赛历史模型，按验证集对数损失选择。">Expanded pro history supplies the browser forecasts. Selection uses validation log loss.</p>
-<h4 data-zh="世界赛 2026 留出系列">Worlds 2026 holdout</h4>
-<p data-zh="留出5个系列、17局、340手。版本 26.20。">5 held-out series, 17 games, 340 turns. Patch 26.20.</p>
-<div class="eval-table-wrap"><table class="eval-table"><thead><tr><th data-zh="模型">Model</th><th data-zh="拟合局数">Fit games</th><th data-zh="Top 1">Top 1</th><th data-zh="Top 5">Top 5</th><th data-zh="对数损失">Log loss</th><th data-zh="第一名校准误差">Top-choice ECE</th></tr></thead><tbody><tr><th scope="row" data-zh="版本＋战队频率">Version + team frequency</th><td>2,100</td><td>10.9%</td><td>36.5%</td><td>3.704</td><td>2.2%</td></tr><tr><th scope="row" data-zh="仅世界赛">Worlds only</th><td>56</td><td>18.2%</td><td>52.1%</td><td>3.174</td><td>7.5%</td></tr><tr><th scope="row" data-zh="扩展职业赛历史">Expanded pro history</th><td>2,100</td><td>19.1%</td><td>50.6%</td><td>3.064</td><td>5.8%</td></tr></tbody></table></div>
-<h4 data-zh="MSI 2026 跨赛事实验">MSI 2026 transfer</h4>
-<p data-zh="留出20个系列、71局、1420手。版本 26.13。">20 held-out series, 71 games, 1420 turns. Patch 26.13.</p>
-<div class="eval-table-wrap"><table class="eval-table"><thead><tr><th data-zh="模型">Model</th><th data-zh="拟合局数">Fit games</th><th data-zh="Top 1">Top 1</th><th data-zh="Top 5">Top 5</th><th data-zh="对数损失">Log loss</th><th data-zh="第一名校准误差">Top-choice ECE</th></tr></thead><tbody><tr><th scope="row" data-zh="版本＋战队频率">Version + team frequency</th><td>1,116</td><td>9.2%</td><td>32.2%</td><td>3.837</td><td>3.8%</td></tr><tr><th scope="row" data-zh="扩展职业赛历史">Expanded pro history</th><td>1,116</td><td>11.2%</td><td>42.3%</td><td>3.423</td><td>3.3%</td></tr></tbody></table></div>
-<p data-zh="Top 5 统计进入前五的真实选禁。对数损失和校准误差越低越好。">Top 5 counts recorded moves in the first five. Lower log loss and calibration error are better.</p>
+<h3 data-zh="加入其他赛事后，预测有多准？">Expanded professional-data backtest</h3>
+<p data-zh="当前使用的模型是“加入其他职业赛事”。选择依据是验证集上的对数损失，越低越好。">Expanded pro history supplies the browser forecasts. Selection uses validation log loss.</p>
+<h4 data-zh="2026 全球总决赛测试结果">Worlds 2026 holdout</h4>
+<p data-zh="测试数据来自 5 场系列赛，共 17 局、340 手选禁。游戏版本为 26.20。">5 held-out series, 17 games, 340 turns. Patch 26.20.</p>
+<div class="eval-table-wrap"><table class="eval-table"><thead><tr><th data-zh="模型">Model</th><th data-zh="训练局数">Fit games</th><th data-zh="首位命中率">Top 1</th><th data-zh="前五命中率">Top 5</th><th data-zh="对数损失">Log loss</th><th data-zh="首选预测校准误差">Top-choice ECE</th></tr></thead><tbody><tr><th scope="row" data-zh="版本和战队选禁频率">Version + team frequency</th><td>2,100</td><td>10.9%</td><td>36.5%</td><td>3.704</td><td>2.2%</td></tr><tr><th scope="row" data-zh="只用世界赛训练">Worlds only</th><td>56</td><td>18.2%</td><td>52.1%</td><td>3.174</td><td>7.5%</td></tr><tr><th scope="row" data-zh="加入其他职业赛事">Expanded pro history</th><td>2,100</td><td>19.1%</td><td>50.6%</td><td>3.064</td><td>5.8%</td></tr></tbody></table></div>
+<h4 data-zh="用此前版本的数据预测 2026 季中冠军赛">MSI 2026 transfer</h4>
+<p data-zh="测试数据来自 20 场系列赛，共 71 局、1,420 手选禁。游戏版本为 26.13。">20 held-out series, 71 games, 1420 turns. Patch 26.13.</p>
+<div class="eval-table-wrap"><table class="eval-table"><thead><tr><th data-zh="模型">Model</th><th data-zh="训练局数">Fit games</th><th data-zh="首位命中率">Top 1</th><th data-zh="前五命中率">Top 5</th><th data-zh="对数损失">Log loss</th><th data-zh="首选预测校准误差">Top-choice ECE</th></tr></thead><tbody><tr><th scope="row" data-zh="版本和战队选禁频率">Version + team frequency</th><td>1,116</td><td>9.2%</td><td>32.2%</td><td>3.837</td><td>3.8%</td></tr><tr><th scope="row" data-zh="加入其他职业赛事">Expanded pro history</th><td>1,116</td><td>11.2%</td><td>42.3%</td><td>3.423</td><td>3.3%</td></tr></tbody></table></div>
+<p data-zh="前五命中率是实际选禁的英雄出现在前五个预测中的比例。对数损失和校准误差越低越好。">Top 5 counts recorded moves in the first five. Lower log loss and calibration error are better.</p>
 </section>
-      <h2 data-zh="Worlds证据排序">Worlds evidence ranking</h2>
-      <p data-zh="每手 BP 先剔除已选、已禁和受系列赛规则限制的英雄，再结合该版本的禁选记录和当前行动方的历史选用记录给候选排序。两项均做平滑，避免少量比赛让分数变化过大。">At each turn, the engine filters out unavailable champions, then ranks the remaining candidates using patch-wide pick and ban history and the acting team's pick history. Smoothing limits how much a small sample can move the score.</p>
-      <p data-zh="点击英雄的“查看依据”，可以看到两项分数、比赛场数和原始记录。历史角色只提供位置参考。分数衡量历史选用优先级，胜率尚未建模。">Open a champion's evidence card to see both score components, sample sizes and the underlying match records. Observed roles inform lineup fit. The score measures draft priority.</p>
+      <h2 data-zh="世界赛英雄选禁排名">Worlds evidence ranking</h2>
+      <p data-zh="按这个版本各队的选禁率、当前队伍的选用率，给还能选的英雄排序。两项都做了平滑处理，减小少数几场比赛对排名的影响。">At each turn, the engine filters out unavailable champions, then ranks the remaining candidates using patch-wide pick and ban history and the acting team's pick history. Smoothing limits how much a small sample can move the score.</p>
+      <p data-zh="每个英雄都附有对应的比赛记录。分数越高，表示它在这批比赛里越受优先考虑。">Open a champion's evidence card to see both score components, sample sizes and the underlying match records. Observed roles inform lineup fit. The score measures draft priority.</p>
       <div id="algorithmFormula"></div>
       <div id="evaluation"></div>
     </section>
     <section id="background">
       <h2 data-zh="从哥大项目到 BP 预演">From the Columbia project to draft rehearsal</h2>
       <ol class="project-history">
-        <li data-zh="2020 哥大课程团队项目。用职业赛数据对英雄表现做 PCA 和聚类，再比较用完整阵容预测胜负的模型。">2020 Columbia course team project. We used PCA and clustering to group champions by professional match performance, then compared models that predicted outcomes from completed lineups.</li>
-        <li data-zh="2026 年 11 月复盘。仍用 2020 年数据，按时间划分训练和测试。英雄特征没有稳定改善战队历史基线。">November 2026 reanalysis. A time-based evaluation on the 2020 data found no consistent gain from champion features over a team-history baseline.</li>
-        <li data-zh="决赛后更新。把问题移到阵容形成之前，用 2026 Worlds 数据呈现每一手可选的英雄和证据。">After the final. The new tool moves the question to the draft itself, using 2026 Worlds data to surface available champions and the evidence behind them.</li>
+        <li data-zh="2020 年在哥大，我们按职业比赛中的表现给英雄分组，用两队选出的阵容猜胜负。">2020 Columbia course team project. We used PCA and clustering to group champions by professional match performance, then compared models that predicted outcomes from completed lineups.</li>
+        <li data-zh="2026 年 11 月重新用当年的数据测试，只看战队以往的成绩，猜对了 62.31%。加入英雄与位置后，是 58.98%。">November 2026 reanalysis. A time-based evaluation on the 2020 data found no consistent gain from champion features over a team-history baseline.</li>
+        <li data-zh="今年 BLG 夺冠后，我用这次决赛的四局比赛做了选禁练习，想看看阵容还没选完的时候，能不能猜中下一手。">After the final. The new tool moves the question to the draft itself, using 2026 Worlds data to surface available champions and the evidence behind them.</li>
       </ol>
-      <p><a href="https://alubanana.github.io/en/projects/league-of-legends/" id="portfolioLink" data-zh="个人网站上的项目说明">Project history on my portfolio</a> · <a href="https://github.com/alubanana/League_of_League_Ban_Pick_Analysis/blob/master/BA_Final_Project_Report_Group7.pdf" data-zh="2020 年团队报告">2020 team report</a></p>
+      <p><a href="https://github.com/alubanana/League_of_League_Ban_Pick_Analysis/blob/master/BA_Final_Project_Report_Group7.pdf" data-zh="2020 年团队报告">2020 team report</a></p>
     </section>
     <section id="reproduce">
       <h2 data-zh="数据与复现">Data and reproduction</h2>
-      <p data-zh="本演示统计决赛前的 94 局 26.20 版 Worlds 比赛，截止于 2026-11-14 19:00 UTC。第三局的顺序由 Oracle’s Elixir 选禁字段重建，倒计时可调。">The demo uses 94 Worlds games on patch 26.20 before the final, with a cutoff of November 14, 2026 at 19:00 UTC. Game 3 is reconstructed from Oracle’s Elixir draft fields. The practice timer is adjustable.</p>
+      <p data-zh="世界赛样本为决赛前 26.20 版本的 94 局比赛，截止于 2026-11-14 19:00 UTC。第三局的顺序由 Oracle’s Elixir 选禁字段重建，倒计时可调。">The demo uses 94 Worlds games on patch 26.20 before the final, with a cutoff of November 14, 2026 at 19:00 UTC. Game 3 is reconstructed from Oracle’s Elixir draft fields. The practice timer is adjustable.</p>
       <p><a href="source.zip" data-zh="下载源码与 README">Download source and README</a> · <a href="https://drive.google.com/file/d/1hnpbrUpBMS1TZI7IovfpKeZfWJH1Aptm/view">Oracle’s Elixir</a> · <a href="https://lolesports.com/en-GB/news/season-start-2026-lol-esports">First Selection</a></p>
       <pre><code>python build.py
 node --test engine/test-draft.mjs</code></pre>
-      <p data-zh="回测需要与 README 中哈希匹配的赛季 CSV。">To rerun the backtest, follow the README to obtain the matching season CSV.</p>
+      <p data-zh="重新测试所用的赛季数据和文件校验值见 README。">To rerun the backtest, follow the README to obtain the matching season CSV.</p>
     </section>
   </article>
   <footer><span data-zh="陈安楠">Annan Chen</span><a href="https://alubanana.github.io/en/" data-zh="个人网站">Portfolio</a></footer>
@@ -919,15 +920,15 @@ function reviewPatchCounts(id, teamId) {
 }
 
 function renderReviewBranch(branch, label) {
-  if (!branch) return '<h3>' + localized('B · Alternative move', 'B · 替换行动') + '</h3><div class="empty">' +
-    localized('Choose a legal alternative above to compare the next move.', '在上方选择合法英雄，对比后续一手。') + '</div>';
+  if (!branch) return '<h3>' + localized('B · Alternative move', 'B · 我的选法') + '</h3><div class="empty">' +
+    localized('Choose a legal alternative above to compare the next move.', '选一个替代英雄后，这里会显示下一手预测。') + '</div>';
   const prediction = branch.prediction;
   const reference = reviewComparison.reference;
   const referenceProbability = prediction.probabilities[reference.championId] ?? 0;
-  const referenceText = branch.referenceAvailable ? percentage(referenceProbability) : localized('unavailable', '该分支不可选');
+  const referenceText = branch.referenceAvailable ? percentage(referenceProbability) : localized('unavailable', '此时已不能选');
   const options = prediction.candidates.slice(0, 5).map((candidate, index) => {
     const {patch, team, teamGames} = reviewPatchCounts(candidate.championId, prediction.actorTeamId);
-    const counts = localized('Patch ', '版本 ') + (patch ? patch.picks + 'P / ' + patch.bans + 'B' : '—') +
+    const counts = localized('Patch ', '本版本 ') + (patch ? localized(patch.picks + 'P / ' + patch.bans + 'B', '选 ' + patch.picks + ' 次 / 禁 ' + patch.bans + ' 次') : '—') +
       ' · ' + prediction.actorTeamId + ' ' + (team?.picks ?? 0) + '/' + teamGames;
     return '<li><button type="button" class="review-option" data-review-evidence="' + escapeHtml(candidate.championId) +
       '" aria-pressed="' + String(reviewSelectedHero === candidate.championId) + '">' + championPortrait(candidate.championId, 'card') +
@@ -940,7 +941,7 @@ function renderReviewBranch(branch, label) {
       roundName(reviewComparison.actual.kind)) + '</small></div></div><h4>' + escapeHtml(prediction.actorTeamId + ' · ' +
       localized('Next ', '下一手') + roundName(prediction.kind).toLocaleLowerCase()) + '</h4><p class="review-reference">' +
     localized('Recorded next: ', '实际下一手：') + escapeHtml(championName(reference.championId)) + ' · ' + referenceText +
-    '</p><ol class="review-top">' + options + '</ol><p class="review-rest">' + localized('Other legal moves ', '其他合法选择 ') +
+    '</p><ol class="review-top">' + options + '</ol><p class="review-rest">' + localized('Other legal moves ', '其余英雄合计 ') +
     percentage(Math.max(0, rest)) + '</p>';
 }
 
@@ -974,7 +975,7 @@ function renderReviewPairEvidence(candidateId) {
   const pairs = reviewPairEvidence(candidateId);
   if (!pairs) return '';
   const relation = pairs.relation === 'same_team' ? localized('same team', '同队') : localized('opposing teams', '分属双方');
-  return '<details class="review-pair-evidence"><summary>' + localized('Worlds co-occurrences', 'Worlds同场记录') + '</summary>' +
+  return '<details class="review-pair-evidence"><summary>' + localized('Worlds co-occurrences', '两个英雄在世界赛的同场记录') + '</summary>' +
     pairs.branches.map(branch => '<div class="review-pair"><b>' + escapeHtml(branch.label + ' · ' + championName(branch.championId)) +
       '</b><span class="muted"> · ' + relation + ' · ' + branch.games + localized(' games', '场') + '</span>' +
       branch.examples.map(match => '<a target="_blank" rel="noopener" href="' + escapeHtml(match.url) + '" title="' +
@@ -992,7 +993,7 @@ function renderReviewEvidence() {
   const asOf = model.trainingScope?.asOfExclusive || DATA.evidence.asOfExclusive;
   const roster = model.teamRosters[actor] || [];
   $('reviewEvidenceTitle').textContent = championName(id) + ' · ' + actor;
-  $('reviewEvidenceScope').textContent = localized('History before ', '历史截止 ') +
+  $('reviewEvidenceScope').textContent = localized('History before ', '数据截至 ') +
     new Date(asOf).toISOString().slice(0, 16).replace('T', ' ') + ' UTC';
   const stat = (name, value) => '<div><small>' + escapeHtml(name) + '</small><b>' + escapeHtml(value) + '</b></div>';
   const probabilities = [reviewComparison.A, reviewComparison.B].map((branch, index) => stat(
@@ -1004,7 +1005,7 @@ function renderReviewEvidence() {
     const games = history?.roleGames?.[roleIndex] ?? 0;
     const picks = history?.picks?.[id]?.[roleIndex] ?? 0;
     return '<tr><th scope="row">' + escapeHtml(player.playerName) + '</th><td>' + escapeHtml(roleName(player.role)) +
-      '</td><td>' + (games ? picks + ' / ' + games : localized('No player history', '无选手历史')) + '</td></tr>';
+      '</td><td>' + (games ? picks + ' / ' + games : localized('No player history', '没有该选手的比赛记录')) + '</td></tr>';
   }).join('');
   const rows = DATA.matches.filter(row => row.championId === id).sort((a, b) => Number(b.teamId === actor) - Number(a.teamId === actor));
   const sourceRows = rows.slice(0, 5).map(row => '<div class="match"><b>' + escapeHtml(row.teamId + ' · ' + row.player) +
@@ -1017,14 +1018,14 @@ function renderReviewEvidence() {
       localized(' cross-patch history', ' 跨版本历史')) + '</small><b>' + teamHistory.actualGames +
       localized(' games', '场') + '</b></div>';
   $('reviewEvidence').innerHTML = '<div class="review-statistics">' + probabilities +
-    stat(localized('Worlds patch picks / games', 'Worlds版本选用 / 场次'), patch ? patch.picks + ' / ' + patch.games : '—') +
-    stat(actor + localized(' Worlds picks / games', ' Worlds选用 / 场次'), teamGames ? (team?.picks ?? 0) + ' / ' + teamGames : '—') + crossPatch + '</div>' +
-    '<table class="review-player-table"><caption>' + localized('Model player history · ', '模型选手历史 · ') + playerHistoryGames +
+    stat(localized('Worlds patch picks / games', '世界赛选用次数 / 总局数'), patch ? patch.picks + ' / ' + patch.games : '—') +
+    stat(actor + localized(' Worlds picks / games', ' 世界赛选用次数 / 队伍总局数'), teamGames ? (team?.picks ?? 0) + ' / ' + teamGames : '—') + crossPatch + '</div>' +
+    '<table class="review-player-table"><caption>' + localized('Model player history · ', '选手使用记录 · 样本共 ') + playerHistoryGames +
     localized(' professional games', '局职业比赛') + '</caption><thead><tr><th scope="col">' + localized('Player', '选手') +
-    '</th><th scope="col">' + localized('Role', '位置') + '</th><th scope="col">' + localized('Champion picks / role games', '英雄选用 / 该位置场次') +
+    '</th><th scope="col">' + localized('Role', '位置') + '</th><th scope="col">' + localized('Champion picks / role games', '选用次数 / 该位置总局数') +
     '</th></tr></thead><tbody>' + (playerRows || '<tr><td colspan="3">' + localized('Roster unavailable', '无首发记录') + '</td></tr>') +
-    '</tbody></table><details><summary>' + localized('Pre-final Worlds match records', '决赛前Worlds比赛记录') + ' · ' + rows.length +
-    '</summary>' + (sourceRows || '<p class="muted">' + localized('No picks in this sample.', '这批样本未选用。') + '</p>') + '</details>' +
+    '</tbody></table><details><summary>' + localized('Pre-final Worlds match records', '世界赛决赛前的比赛记录') + ' · ' + rows.length +
+    '</summary>' + (sourceRows || '<p class="muted">' + localized('No picks in this sample.', '这些比赛里没有选过这个英雄。') + '</p>') + '</details>' +
     renderReviewPairEvidence(id);
 }
 
@@ -1037,12 +1038,12 @@ function renderReview() {
   populateReviewDecisions();
   populateReviewAlternatives();
   $('reviewSearch').placeholder = localized('English or Chinese name', '搜索中文或英文名称');
-  $('reviewScope').textContent = 'BLG — GEN · Worlds 2026';
-  $('reviewContext').textContent = localized('Same prefix: ', '相同前缀：') + state.actionIndex +
-    localized(' moves · Series score ', '手 · 系列比分 ') + state.prefix.series.scores.BLG + ' : ' + state.prefix.series.scores.GEN;
+  $('reviewScope').textContent = localized('BLG vs. Gen.G · Worlds 2026', 'BLG 对 GEN · 2026 全球总决赛');
+  $('reviewContext').textContent = localized('Moves before this decision: ', '此前已完成 ') + state.actionIndex +
+    localized(' · Series score ', ' 手选禁 · 大比分 ') + state.prefix.series.scores.BLG + ' : ' + state.prefix.series.scores.GEN;
   $('reviewSource').href = state.source.url;
-  $('reviewA').innerHTML = renderReviewBranch(state.A, localized('A · Recorded move', 'A · 实际行动'));
-  $('reviewB').innerHTML = renderReviewBranch(state.B, localized('B · Alternative move', 'B · 替换行动'));
+  $('reviewA').innerHTML = renderReviewBranch(state.A, localized('A · Recorded move', 'A · 比赛里的选法'));
+  $('reviewB').innerHTML = renderReviewBranch(state.B, localized('B · Alternative move', 'B · 我的选法'));
   renderReviewEvidence();
 }
 
@@ -1147,7 +1148,7 @@ function refreshPrediction() {
     escapeHtml(championName(championId)) + '</b><strong>' + percentage(probability) + '</strong></span></button>'
   ).join('');
   const remainder = Math.max(0, 1 - top.reduce((total, option) => total + option.probability, 0));
-  $('forecastOther').textContent = localized('Other legal moves ', '其他合法选择 ') + percentage(remainder);
+  $('forecastOther').textContent = localized('Other legal moves ', '其余英雄合计 ') + percentage(remainder);
 }
 
 function cancelOpponentTurn() {
@@ -1185,7 +1186,7 @@ function teamBoard(state, slot) {
   const picks = actions.filter(action => action.kind === 'pick');
   const bans = actions.filter(action => action.kind === 'ban');
   const order = slot === 'first' ? localized('First pick', '先选') : localized('Second pick', '后选');
-  const side = !state.mapSides ? localized('Side unverified', '地图方待核') :
+  const side = !state.mapSides ? localized('Side unverified', '蓝红方未知') :
     state.mapSides.blue === team ? localized('Blue side', '蓝方') : localized('Red side', '红方');
   const slots = Array.from({length: 5}, (_, index) => {
     const id = picks[index]?.championId;
@@ -1264,7 +1265,7 @@ function renderPool() {
   });
   $('poolMeta').textContent = localized(
     sorted.length + ' available · ' + shown.length + ' shown',
-    sorted.length + '个可用候选 · 显示' + shown.length + '个'
+    sorted.length + '个可选英雄 · 显示' + shown.length + '个'
   );
   $('latency').textContent = localized('Ranking ', '排序 ') + ranking.queryMs.toFixed(2) + ' ms';
   $('pool').innerHTML = shown.map(candidate => {
@@ -1275,13 +1276,13 @@ function renderPool() {
     const counts = candidate.counts;
     const stats = counts ? localized(
       'Worlds · ' + counts.picks + ' picks · ' + counts.bans + ' bans',
-      'Worlds · 选' + counts.picks + '次 · 禁' + counts.bans + '次'
-    ) : localized('No Worlds evidence', '无Worlds证据');
+      '世界赛 · 选' + counts.picks + '次 · 禁' + counts.bans + '次'
+    ) : localized('No Worlds evidence', '世界赛暂无记录');
     const kind = draft.currentStep()?.kind;
     const probability = nextPrediction?.probabilities[candidate.championId];
     const cardMetric = sort === 'probability' && probability != null ?
       '<span class="probability-value" title="' + localized('Next-move probability', '下一手概率') + '">' + percentage(probability) + '</span>' :
-      '<span class="priority" title="' + localized('Worlds priority index', 'Worlds证据分') + '">' + indexValue(candidate.priorityScore) + '</span>';
+      '<span class="priority" title="' + localized('Worlds priority index', '世界赛选禁评分') + '">' + indexValue(candidate.priorityScore) + '</span>';
     const submitDisabled = isOpponentTurn() ? ' disabled' : '';
     return '<article class="champ"><div class="champion-identity">' + championPortrait(candidate.championId, 'card') +
       '<div><h3 class="champion-name">' + title + '</h3><div class="role">' + escapeHtml(roleText) + '</div></div></div>' +
@@ -1300,10 +1301,10 @@ function metric(label, value) {
 
 function renderEvidence() {
   $('scope').textContent = localized('Patch ', '版本 ') + DATA.evidence.patch + ' · ' +
-    localized('94 Worlds games before the final', '决赛前94局 Worlds 比赛');
+    localized('94 Worlds games before the final', '世界赛决赛前 94 局');
   if (!selected) {
     $('evidencePortrait').innerHTML = '';
-    $('evidenceTitle').textContent = localized('Candidate evidence', '候选依据');
+    $('evidenceTitle').textContent = localized('Candidate evidence', '英雄的历史记录');
     $('evidence').innerHTML = '<p class="muted">' + localized(
       'Select View evidence to inspect a champion’s score and match history.',
       '点击“查看依据”，查看英雄分数和历史比赛。'
@@ -1323,10 +1324,10 @@ function renderEvidence() {
     return metric(team + localized(' picks / games', ' 选用 / 场次'), picks + ' / ' + teamGames);
   }).join('');
   const components = score ? '<div class="metrics">' +
-    metric(localized('Worlds priority index', 'Worlds证据分'), indexValue(candidate.priorityScore)) +
-    metric(localized('Smoothed Worlds presence', '平滑Worlds禁选率'), percentage(score.globalSmoothedPresence)) +
-    metric(activeTeam + localized(' Worlds smoothed pick rate', ' Worlds平滑选用率'), percentage(score.teamSmoothedPickRate)) +
-    metric(localized('Worlds picks + bans / games', 'Worlds选用 + 禁用 / 场次'),
+    metric(localized('Worlds priority index', '世界赛选禁评分'), indexValue(candidate.priorityScore)) +
+    metric(localized('Smoothed Worlds presence', '世界赛选禁率（平滑后）'), percentage(score.globalSmoothedPresence)) +
+    metric(activeTeam + localized(' Worlds smoothed pick rate', ' 世界赛选用率（平滑后）'), percentage(score.teamSmoothedPickRate)) +
+    metric(localized('Worlds picks + bans / games', '世界赛选禁次数 / 总局数'),
       (score.globalPicks + score.globalBans) + ' / ' + score.globalGames) + '</div>' +
     (candidate.roleAssignmentPossible === false ? '<p class="muted">' + localized(
       'Published role history offers no lineup assignment for this pick.',
@@ -1341,7 +1342,7 @@ function renderEvidence() {
         '</b> ' + localized('vs ', '对 ') + escapeHtml(row.opponent) + '<br>' +
         escapeHtml(row.date.slice(0,10) + ' · ' + roleName(row.role) + ' · ' + outcome) +
         '<br><a target="_blank" rel="noopener" href="' + escapeHtml(row.url) + '">' + escapeHtml(row.gameId) + '</a></div>';
-    }).join('') || '<p class="muted">' + localized('No picks in this sample.', '这批比赛未选用。') + '</p>');
+    }).join('') || '<p class="muted">' + localized('No picks in this sample.', '这些比赛里没有选过这个英雄。') + '</p>');
   if (records.length > 30) {
     $('evidence').innerHTML += '<p class="muted">' + localized('Showing 30 of ', '显示前30条，共') + records.length + localized(' records.', '条。') + '</p>';
   }
@@ -1372,14 +1373,14 @@ function setLanguage() {
   document.title = localized('League of Legends Draft Rehearsal', '英雄联盟 BP 预演');
   $('language').textContent = localized('中文', 'English');
   $('search').placeholder = localized('English or Chinese name', '搜索中文或英文名称');
-  $('dataStatus').textContent = localized('Patch 26.20 · 94 pre-final games', '26.20版本 · 决赛前94局');
+  $('dataStatus').textContent = localized('Patch 26.20 · 94 pre-final games', '26.20版本 · 决赛前 94 局');
   $('portfolioLink').href = localized(
     'https://alubanana.github.io/en/projects/league-of-legends/',
     'https://alubanana.github.io/projects/league-of-legends/'
   );
   $('algorithmFormula').innerHTML = '<pre><code>' + localized(
     'Worlds priority index = 100 × (0.60 × smoothed Worlds presence + 0.40 × smoothed Worlds team pick rate)',
-    'Worlds证据分 = 100 × (0.60 × 平滑Worlds禁选率 + 0.40 × 平滑Worlds队伍选用率)'
+    '世界赛选禁评分 = 100 ×（60% × 世界赛选禁率 + 40% × 本队选用率），两项均取平滑值'
   ) + '</code></pre>';
   renderEvaluation();
   renderModelEvaluation();
@@ -1533,26 +1534,26 @@ function renderEvaluation() {
   const methods = [
     [report.methods.globalPresence, localized('Patch presence', '版本禁选率')],
     [report.methods.teamSmoothedPick, localized('Team pick rate', '队伍选用率')],
-    [report.methods.combined, localized('Combined priority', '组合优先分')],
+    [report.methods.combined, localized('Combined priority', '综合版本和战队记录')],
   ];
   const rows = methods.map(([results, label]) => '<tr><th scope="row">' + label + '</th><td>' +
     results.top1Hits + ' / ' + sample + '</td><td>' + results.top5Hits + ' / ' + sample + '</td><td>' +
     results.top10Hits + ' / ' + sample + '</td><td>' + results.mrr.toFixed(3) + '</td></tr>').join('');
-  $('evaluation').innerHTML = '<h3>' + localized('Historical first-pick retrieval', '历史首选回测') + '</h3><p>' + localized(
+  $('evaluation').innerHTML = '<h3>' + localized('Historical first-pick retrieval', '能猜中首局的一抢吗？') + '</h3><p>' + localized(
     'For each of 39 series openers, start after six bans and rank the first pick with data from earlier games only. Top 5 counts how often the actual pick appeared in the first five slots.',
-    '在39个系列赛首局中，保留前六手禁用，只从此前结束的比赛提取统计。Top 5 衡量真实首选出现在前五名的次数。'
+    '取 39 场系列赛的第一局，每局都在双方禁完前六个英雄时预测一抢。排名只用此前已结束的比赛。前五命中，指实际一抢的英雄出现在预测名单的前五名。'
   ) + '</p><table class="eval-table"><thead><tr><th scope="col">' + localized('Ranking', '排序方法') +
     '</th><th scope="col">Top 1</th><th scope="col">Top 5</th><th scope="col">Top 10</th><th scope="col">MRR</th></tr></thead><tbody>' +
     rows + '</tbody></table><p class="muted">' + localized(
     'The combined ranking put five more actual picks in the top five on this sample. The paired 95% bootstrap interval for that lift spans 0 to 25.6 percentage points.',
-    '这个样本中，加入队伍记录后，进入前五名的真实选择多了5次。配对 bootstrap 的95%区间为0至25.6个百分点。'
+    '加上队伍记录后，前五名多猜中了 5 次。用配对自助法估计，命中率提升的 95% 置信区间为 0 到 25.6 个百分点。'
   ) + '</p>';
 }
 function renderModelEvaluation() {
   const evaluation = DATA.sequentialModel.evaluation;
   const heldout = evaluation.splits.test;
   const rows = [
-    ['overall', localized('All turns', '全部手次')],
+    ['overall', localized('All turns', '所有选禁')],
     ['pick', localized('Picks', '选用')],
     ['ban', localized('Bans', '禁用')],
   ];
@@ -1561,13 +1562,13 @@ function renderModelEvaluation() {
   const baselineEce = evaluation.calibration?.baseline?.ece ?? evaluation.test.overall.baseline.ece;
   const calibration = Number.isFinite(modelEce) && Number.isFinite(baselineEce) ? '<p class="muted">' + localized(
     'Average top-choice confidence gap (ECE): ' + percentage(modelEce) + ' model, ' + percentage(baselineEce) + ' baseline.',
-    '第一名概率与实际命中率的平均差（ECE）：模型 ' + percentage(modelEce) + '，基线 ' + percentage(baselineEce) + '。'
+    '首选英雄的预测概率与实际命中率的平均差距（ECE）：模型 ' + percentage(modelEce) + '，基线 ' + percentage(baselineEce) + '。'
   ) + '</p>' : '';
-  $('modelEvaluation').innerHTML = '<h3>' + localized('Original Worlds-only backtest', '原Worlds单赛事回测') + '</h3><p>' + localized(
+  $('modelEvaluation').innerHTML = '<h3>' + localized('Original Worlds-only backtest', '只用世界赛数据，能猜中多少手？') + '</h3><p>' + localized(
     'The original Worlds-only holdout contains ' + heldout.actions + ' turns in ' + heldout.games + ' games from ' + heldout.series + ' later series. Both methods face the same legal candidates.',
-    '原Worlds模型留出' + heldout.series + '个完整系列赛、' + heldout.games + '局的' + heldout.actions + '手测试。两种方法面对同一批合法选项。'
-  ) + '</p><div class="eval-table-wrap"><table class="eval-table"><thead><tr><th scope="col">' + localized('Turn type', '手次类型') +
-    '</th><th scope="col">' + localized('Patch top 5', '版本基线 Top 5') + '</th><th scope="col">' + localized('Model top 5', '模型 Top 5') +
+    '早期模型只用本届世界赛的数据训练。测试用的是后面 ' + heldout.series + ' 场系列赛，共 ' + heldout.games + ' 局、' + heldout.actions + ' 手选禁。两种方法每一手能选的英雄都相同。'
+  ) + '</p><div class="eval-table-wrap"><table class="eval-table"><thead><tr><th scope="col">' + localized('Turn type', '选禁类型') +
+    '</th><th scope="col">' + localized('Patch top 5', '按版本频率猜（前五命中率）') + '</th><th scope="col">' + localized('Model top 5', '模型前五命中率') +
     '</th><th scope="col">' + localized('Patch log loss', '基线对数损失') + '</th><th scope="col">' + localized('Model log loss', '模型对数损失') +
     '</th></tr></thead><tbody>' + rows.map(([key, label]) => {
     const {baseline, model} = evaluation.test[key];

@@ -129,7 +129,11 @@ def card(p,lang):
         label = tr(*p['demo_label'],lang)
         tracking = ' data-event="demo_open"'
     search = ' '.join((title, summary, category, p['id'], english[0], p.get('keywords', '')))
-    return f'<article class="project-card" data-project data-category="{p["filter"]}" data-search="{E(search)}"><a class="project-image" href="{detail}" aria-label="{E(title)}">{artwork(p["id"])}</a><div class="project-card-body"><p class="meta">{E(p["year"])} <span>/</span> {E(category)}</p><h3><a href="{detail}">{E(title)}</a></h3><p>{E(summary)}</p><a class="card-link" href="{E(action)}"{tracking}>{E(label)} {icon("arrow")}</a></div></article>'
+    actions = f'<a class="card-link" href="{E(action)}"{tracking}>{E(label)} {icon("arrow")}</a>'
+    if p.get('story'):
+        story = f'<a class="story-link" href="{detail}">{tr("读项目手记","Read the story",lang)} {icon("arrow")}</a>'
+        actions = f'<div class="story-actions">{story}{actions}</div>'
+    return f'<article class="project-card" data-project data-category="{p["filter"]}" data-search="{E(search)}"><a class="project-image" href="{detail}" aria-label="{E(title)}">{artwork(p["id"])}</a><div class="project-card-body"><p class="meta">{E(p["year"])} <span>/</span> {E(category)}</p><h3><a href="{detail}">{E(title)}</a></h3><p>{E(summary)}</p>{actions}</div></article>'
 
 JOURNEY=yaml.safe_load((ROOT/"content/timeline.yml").read_text(encoding="utf-8"))["timeline"]
 ORGANIZATIONS={
@@ -187,6 +191,7 @@ def main():
         'summary': draft_meta['description'],
         'english': (draft_meta_en['title'], draft_meta_en['description'], EN_PROJECTS[lol['id']][2]),
         'path': draft_meta['path'],
+        'story': True,
         'year': str(draft_meta['updated'])[:4],
         'demo': '/site-assets/league-draft/index.html?lang={lang}#replay',
         'demo_label': ('打开 BP 看板','Open draft board'),
@@ -239,13 +244,7 @@ def main():
             links=f'<a class="button" href="{p["demo"]}" data-event="demo_open">{tr("打开演示","Open demo",lang)} ↗</a><a class="button secondary" href="{p["repo"]}">GitHub ↗</a>'
             reading_page(p['path'],meta,body,lang,links,kicker=tr(p['category'],EN_PROJECTS[p['id']][2],lang))
         meta, body = ({**draft_meta, **draft_meta_en}, draft_body_en) if lang == 'en' else (draft_meta, draft_body)
-        links = (
-            f'<a class="button" data-event="demo_open" href="{draft_card["demo"].format(lang=lang)}">'
-            + tr(*draft_card['demo_label'],lang) + '</a>'
-            + f'<a class="button secondary" href="{quote(url(lol["path"], lang), safe="/")}">'
-            + tr('2020 年项目原文', 'Read the 2020 article', lang) + '</a>'
-        )
-        reading_page(draft_card['path'], meta, body.replace('__ORIGINAL_LOL_URL__', quote(url(lol['path'], lang), safe='/')), lang, links, kicker=tr('游戏分析','GAME ANALYTICS',lang))
+        reading_page(draft_card['path'], meta, body.replace('__ORIGINAL_LOL_URL__', quote(url(lol['path'], lang), safe='/')), lang, kicker=tr('项目手记','PROJECT NOTES',lang))
         meta,body=load('content/'+('en' if lang=='en' else 'pages')+'/about.md')
         intro,rest=body.split('## Personal projects' if lang=='en' else '## 个人项目',1)
         before,_=render_markdown(intro,lang);after,_=render_markdown(('## Personal projects' if lang=='en' else '## 个人项目')+rest,lang)

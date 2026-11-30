@@ -18,3 +18,7 @@ main{max-width:1216px;padding:0 30px;margin:auto}.hero{display:grid;grid-templat
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
 
 .timeline-mark[data-org="fuzhou"]{overflow:hidden}.timeline-mark[data-org="fuzhou"] img{object-fit:cover;object-position:4.5% center}
+.story-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.25rem;margin-top:auto}
+.story-actions a{display:inline-flex;align-items:center;gap:.25rem;min-height:32px;margin:0}
+.story-link{font-weight:650;text-decoration:underline;text-underline-offset:.2em}
+.story-link svg{width:18px;height:18px}

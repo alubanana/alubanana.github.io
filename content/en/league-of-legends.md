@@ -1,43 +1,35 @@
 ---
-title: League of Legends Draft Rehearsal
-description: All four BLG–Gen.G drafts from Worlds 2026, with alternate picks and practice against a model.
+title: Revisiting my League of Legends project from Columbia
+description: In 2020 we tried to call the winner from the draft. After BLG won Worlds, I went back to the project with a different question about the next pick.
 date: 2020-12-06
 updated: 2026-11-30
-kind: Project revisit
+kind: Project story
 ---
 
-## BLG vs. Gen.G · Worlds 2026 final
+I started playing League and watching pro games in 2019. Twice in recent interviews, the conversation came back to a League of Legends project I did at Columbia. Then BLG won Worlds, and I found myself digging up the old assignment. Six years on, what could we actually work out from those games?
 
-The board follows the recorded picks and bans from all four games. At each decision with a move still to come, it compares the actual pick or ban with an alternative and ranks the five most likely next moves. [Draft practice](/site-assets/league-draft/index.html?lang=en#demo) opens at the last pick of Game 3, with an option to start a fresh game against the model.
+## Why we picked League
 
-The expanded model uses draft histories from 2,138 professional games across five regional leagues and three international events. Each forecast uses only earlier matches and draft decisions. The table shows how often the actual pick or ban appeared in the top five.
+Worlds was on when my classmates and I were choosing a course project in 2020. We all followed the game. You could spend the whole draft talking about which champions worked well together, what the other team might pick as a counter, or whether everyone had overlooked a good option.
 
-| Test set | Patch and team frequency | Expanded model |
-|---|---:|---:|
-| 340 held-out Worlds decisions | 36.5% | 50.6% |
-| All 71 MSI games, trained on earlier patches | 32.2% | 42.3% |
+We grouped champions that played similarly in professional matches. Then we counted how many of each type a team had picked and tried to call the winner. That gave us a way to compare drafts even when all ten champions were different. It also meant the model had no idea who was playing a champion or who they would face in lane. [Our original 2020 article](__ORIGINAL_LOL_URL__)
 
-The earlier model retrieved 52.1% of the Worlds decisions in its top five. The expanded model scored slightly lower on that measure and assigned better probabilities overall. Log loss fell from 3.17 to 3.06. [Methods and backtests](/site-assets/league-draft/index.html?lang=en#method) · [Source and README](/site-assets/league-draft/source.zip)
+## How good was 56.17%?
 
-## How much did the lineup add?
+Our best lineup model got 56.17% of games right. When I reopened the notebook, I found a simpler comparison. On those same 1,273 test games, you could have picked blue every single time and been right 55.15% of the time. After the clustering and all the models we tried, we’d called 13 extra games correctly.
 
-In our 2020 Columbia course project, we predicted match winners from the champion groups on each team. Our best lineup model reached 56.17% accuracy. Always picking blue would have scored 55.15% on the same 1,273 games saved in the notebook. The model got 13 more games right.
+There’s also a number close to 99% in the report. That was a separate experiment using gold and kill totals from completed matches. At draft time, you don’t have any of those numbers yet.
 
-In November 2026, I reran the experiment on the original match data in chronological order. I trained on January–June 2020, selected the settings on July, then refit on January–July. The table covers the remaining 1,621 games from August through November. Each team's record includes only games played before the match date.
+I went back to the original data and split it by date, training on earlier games and setting aside 1,621 games from August through November. Knowing the two teams’ previous results was enough to call 62.31% of the winners. Adding the champions and their roles brought that down to 58.98%. The lineup didn’t consistently help across three earlier test periods either.
 
-| Pre-match input | Winner accuracy | Log loss (lower is better) |
-|---|---:|---:|
-| Always predict blue | 52.99% | 0.6914 |
-| Team history | 62.31% | 0.6499 |
-| Team history + champion groups | 61.75% | 0.6573 |
-| Team history + champions and roles | 58.98% | 0.6692 |
+## What will they pick next?
 
-Team history alone performed best on this test. The lineup features also gave inconsistent gains in three earlier windows. The draft board predicts a team’s next pick or ban during the draft.
+In a recent conversation about what data could do for a coach, my first thoughts were all about our own team: which champions our players knew well and how the five picks would fit together. Then we got to the other side of the table. Our old model needed all ten champions before it could say anything. When you have first pick, all five slots across from you are still empty.
 
-## The 2020 course project
+That’s what I wanted to try this time. Say I start a draft from scratch. I know what’s popular on the patch and which champions the opposing players like. Before their turn comes up, can I guess who they’ll take?
 
-The original team report covered 6,369 games. We summarized 54 statistics per champion separately for wins and losses. The first four principal components explained 94.05% of the variance. Each team's lineup had 21 group counts, for 42 features in total.
+Take Game 3 of the BLG–Gen.G final. The series was tied 1–1. Gen.G opened with Ambessa, and BLG took Jax and Vi. If Gen.G opened with someone else, would the model still put Jax near the top of BLG’s list? That’s the situation I built the board for. It keeps the actual draft alongside the one I want to try. [Replay Game 3](/site-assets/league-draft/index.html?lang=en#replay) · [Practice against the model](/site-assets/league-draft/index.html?lang=en#demo)
 
-A separate experiment used gold, kills and objectives from completed games. Logistic regression reached 98.81% test accuracy and SVM reached 99.13%. Those statistics were available only after draft time.
+The model draws on 2,138 pro games across five regional leagues and three international events. On 340 held-out Worlds decisions, the champion a team actually picked or banned was among its first five guesses 50.6% of the time. Going by patch and team frequencies alone gave 36.5%. That measures how well I can anticipate the next move. Whether a different pick would have won the game is still an open question.
 
-[Team repository](https://github.com/alubanana/League_of_League_Ban_Pick_Analysis) · [Final report (PDF)](https://github.com/alubanana/League_of_League_Ban_Pick_Analysis/blob/master/BA_Final_Project_Report_Group7.pdf)
+[Model and test results](/site-assets/league-draft/index.html?lang=en#method) · [Board source code](/site-assets/league-draft/source.zip) · [Original team report (PDF)](https://github.com/alubanana/League_of_League_Ban_Pick_Analysis/blob/master/BA_Final_Project_Report_Group7.pdf)
