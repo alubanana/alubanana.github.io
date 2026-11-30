@@ -1,12 +1,30 @@
 ---
-title: League of Legends — prediction and champion clusters
-description: Professional match prediction, champion clusters and team composition analysis.
+title: League of Legends Draft Rehearsal
+description: Replay Worlds 2026 drafts, practice against a model and compare the next moves after an alternate pick.
 date: 2020-12-06
-updated: 2026-11-01
+updated: 2026-11-27
 kind: Project revisit
 ---
 
-A Columbia University course team project from 2020, comparing match prediction models and grouping champions by their performance. The figures come from the original final report. Models have not been retrained for this revisit.
+A Columbia University course team project from 2020, followed by a temporal reanalysis and an interactive draft rehearsal for Worlds 2026.
+
+## 2026 Worlds draft rehearsal
+
+[Compare two draft branches](/site-assets/league-draft/index.html#replay) · [Method and backtests](/site-assets/league-draft/index.html#method) · [Download source and README](/site-assets/league-draft/source.zip)
+
+The demo opens just before BLG’s final pick in Game 3 against Gen.G. It applies the series restrictions and ranks the available champions using 94 pre-final Worlds games on patch 26.20. Each candidate shows its patch and team evidence. You can try the pick with an adjustable practice timer or start a new BO1, BO3 or BO5 draft.
+
+**Play vs model** starts from an empty board. Choose BLG or Gen.G, then take your turns while the model predicts and samples the other team’s picks and bans. The forecast updates with the draft state and uses team and roster history from earlier professional games.
+
+**Replay comparison** opens at Gen.G’s first pick in Game 3. Replace the recorded pick in one branch and compare BLG’s five most likely responses side by side. Each branch shows the recorded next move for reference and the available history behind its forecast. You can move to another turn in any of the four games.
+
+The expanded dataset covers 2,138 games from five regional leagues and three international events. On the same 340 held-out Worlds turns, the expanded model lowered log loss from 3.17 to 3.06. Top-five retrieval moved from 52.1% to 50.6%, compared with 36.5% for the version-and-team frequency baseline. On an earlier-patch-to-MSI transfer test, the expanded model retrieved 42.3% in the top five, compared with 32.2% for the frequency baseline. The demo uses the expanded model, selected by log loss on validation series before the Worlds test.
+
+The 2020 team project used PCA and clustering on professional match statistics, then tested match prediction from completed lineups. When I re-ran the 2020 data with chronological splits in November 2026, champion features did not consistently improve on a team-history baseline. The draft rehearsal takes the next step by asking what evidence is available before the lineup is complete. I built this update with AI assistance.
+
+## 2020 team project
+
+The figures below come from the original final report.
 
 ## Prediction tasks
 

@@ -120,8 +120,9 @@ EN_PROJECTS={
 'NBA-Shot-Prediction':('NBA shot prediction','Classification models and feature selection for shot outcomes.','Sports analytics')}
 
 def card(p,lang):
-    title,summary,category=EN_PROJECTS[p['id']] if lang=='en' else (p['title'],p['summary'],p['category'])
-    return f'<article class="project-card" data-project data-category="{p["filter"]}" data-search="{E(title+" "+summary+" "+category+" "+p["id"]+" "+EN_PROJECTS[p["id"]][0])}"><a class="project-image" href="{url(p["path"],lang)}" aria-label="{E(title)}">{artwork(p["id"])}</a><div class="project-card-body"><p class="meta">{E(p["year"])} <span>/</span> {E(category)}</p><h3><a href="{url(p["path"],lang)}">{E(title)}</a></h3><p>{E(summary)}</p><a class="card-link" href="{url(p["path"],lang)}">{tr("查看项目","Read project",lang)} {icon("arrow")}</a></div></article>'
+    english = p.get('english') or EN_PROJECTS[p['id']]
+    title,summary,category=english if lang=='en' else (p['title'],p['summary'],p['category'])
+    return f'<article class="project-card" data-project data-category="{p["filter"]}" data-search="{E(title+" "+summary+" "+category+" "+p["id"]+" "+english[0])}"><a class="project-image" href="{url(p["path"],lang)}" aria-label="{E(title)}">{artwork(p["id"])}</a><div class="project-card-body"><p class="meta">{E(p["year"])} <span>/</span> {E(category)}</p><h3><a href="{url(p["path"],lang)}">{E(title)}</a></h3><p>{E(summary)}</p><a class="card-link" href="{url(p["path"],lang)}">{tr("查看项目","Read project",lang)} {icon("arrow")}</a></div></article>'
 
 JOURNEY=yaml.safe_load((ROOT/"content/timeline.yml").read_text(encoding="utf-8"))["timeline"]
 ORGANIZATIONS={
@@ -170,7 +171,17 @@ def main():
     assert len(legacy)==7
     lol=next(x for x in legacy if x['id']=='LOL-Analysis')
     recent=[{**p,'filter':'ai'} for p in CONFIG['projects']]
-    all_projects=recent+legacy
+    draft_meta, draft_body = load('content/projects/league-of-legends.md')
+    draft_meta_en, draft_body_en = load('content/en/league-of-legends.md')
+    draft_card = {
+        **lol,
+        'title': draft_meta['title'],
+        'summary': draft_meta['description'],
+        'english': (draft_meta_en['title'], draft_meta_en['description'], EN_PROJECTS[lol['id']][2]),
+        'path': draft_meta['path'],
+        'year': str(draft_meta['updated'])[:4],
+    }
+    all_projects = recent + [draft_card] + [item for item in legacy if item['id'] != lol['id']]
     translations=[]
     for lang in ('zh','en'):
         for item in legacy:
@@ -198,13 +209,13 @@ def main():
         def note_rows():
             return ''.join(f'<a class="note-row" href="{url(n["path"],lang)}"><div><span class="meta">{E(n["date"])}</span><h3>{E(n["title"])}</h3><p>{E(n["description"])}</p></div>{icon("arrow")}</a>' for n in notes)
         intro=tr(CONFIG['intro'],'I work in game analytics and build AI applications. This is a collection of projects, development notes and earlier data science work.',lang)
-        featured=[recent[0],recent[1],{**lol,'path':'/projects/league-of-legends/'}]
+        featured=[recent[0],recent[1],draft_card]
         hero=f'<section class="hero"><div><p class="eyebrow">DATA / GAMES / AI</p><h1>{tr("陈安楠","Annan Chen",lang)}<span>{tr("Annan Chen","陈安楠",lang)}</span></h1><p class="hero-intro">{E(intro)}</p><div class="hero-actions"><a class="button" href="{url("/projects/",lang)}">{tr("浏览项目","Explore projects",lang)} {icon("arrow")}</a><a class="text-link" href="{url("/about/",lang)}">{tr("关于我","About me",lang)} ↗</a></div></div><a class="hero-lab" href="{url("/projects/tech-research/",lang)}" aria-label="{tr("科技周期研究","Technology research radar",lang)}"><div class="lab-orbit"><span class="orbit orbit-one"></span><span class="orbit orbit-two"></span><span class="orbit orbit-three"></span><strong>2036</strong><span class="lab-node n1">AI</span><span class="lab-node n2">ENERGY</span><span class="lab-node n3">BIO</span><span class="lab-node n4">ROBOTICS</span></div><div class="lab-caption"><span>{tr("科技周期研究","TECHNOLOGY RADAR",lang)}</span>{icon("arrow")}</div></a></section>'
         radar=f'<section class="radar-feature"><div><p class="eyebrow">LIVE DEMO / 2026.11.01</p><h2>{tr("科技周期研究","Technology research radar",lang)}</h2><p>{tr("从技术进展、公司与论文，查看不同方向的证据与判断。","Explore evidence and judgments across technical progress, companies and papers.",lang)}</p><div class="radar-counts"><span><b>5</b>{tr("主线","themes",lang)}</span><span><b>10</b>{tr("方向","directions",lang)}</span><span><b>18</b>{tr("公司","companies",lang)}</span></div><a class="button light" data-event="demo_open" href="{recent[0]["demo"]}">{tr("打开研究雷达","Open the radar",lang)} ↗</a></div><a class="radar-art" href="{recent[0]["demo"]}" data-event="demo_open" aria-label="{tr("打开科技研究演示","Open technology research demo",lang)}">{artwork("tech-research")}</a></section>'
         home=hero+f'<section class="section"><div class="section-head"><h2>{tr("项目选集","Selected projects",lang)}</h2><a href="{url("/projects/",lang)}">{tr("全部项目","All projects",lang)} ↗</a></div><div class="project-grid">'+''.join(card(p,lang) for p in featured)+'</div></section>'+radar+f'<section class="section"><div class="section-head"><h2>{tr("笔记","Notes",lang)}</h2></div>{note_rows()}</section>'
         page('/',tr('陈安楠 · 项目与笔记','Annan Chen · Projects & notes',lang),home,lang,intro)
         filters=''.join(f'<button type="button" data-filter="{value}" aria-pressed="{str(value=="all").lower()}">{label}</button>' for value,label in [('all',tr('全部','All',lang)),('ai','AI'),('data',tr('数据分析','Data',lang)),('web','Web')])
-        library=heading('PROJECTS',tr('项目库','Project library',lang))+f'<div class="library-controls"><div class="project-filters" role="group" aria-label="{tr("项目类别","Project categories",lang)}">{filters}</div><label class="search-field"><span class="sr-only">{tr("搜索项目","Search projects",lang)}</span><input id="project-search" type="search" placeholder="{tr("搜索项目…","Search projects…",lang)}"></label></div><p class="result-count" id="project-count" aria-live="polite">9 {tr("个项目","projects",lang)}</p><div class="project-grid library-grid">'+''.join(card(p,lang) for p in all_projects)+'</div>'+f'<p id="project-empty" hidden>{tr("没有匹配的项目。","No matching projects.",lang)}</p>'+radar
+        library=heading('PROJECTS',tr('项目库','Project library',lang))+f'<div class="library-controls"><div class="project-filters" role="group" aria-label="{tr("项目类别","Project categories",lang)}">{filters}</div><label class="search-field"><span class="sr-only">{tr("搜索项目","Search projects",lang)}</span><input id="project-search" type="search" placeholder="{tr("搜索项目…","Search projects…",lang)}"></label></div><p class="result-count" id="project-count" aria-live="polite">{len(all_projects)} {tr("个项目","projects",lang)}</p><div class="project-grid library-grid">'+''.join(card(p,lang) for p in all_projects)+'</div>'+f'<p id="project-empty" hidden>{tr("没有匹配的项目。","No matching projects.",lang)}</p>'+radar
         page('/projects/',tr('项目库','Project library',lang),library,lang,tr('AI应用、科技研究与数据分析项目。','AI applications, technology research and data science projects.',lang))
         page('/notes/',tr('笔记','Notes',lang),heading('NOTES',tr('开发笔记','Development notes',lang))+note_rows(),lang,tr('AI记忆和科技研究的开发记录。','Development notes on AI memory and technology research.',lang))
         archive=heading('ARCHIVE',tr('早期项目','Earlier projects',lang),tr('2018—2020年的课程与研究项目。','Course and research projects from 2018–2020.',lang))
@@ -216,9 +227,14 @@ def main():
             if lang=='en':em,body=load('content/en/'+p['id']+'.md');meta={**meta,**em}
             links=f'<a class="button" href="{p["demo"]}" data-event="demo_open">{tr("打开演示","Open demo",lang)} ↗</a><a class="button secondary" href="{p["repo"]}">GitHub ↗</a>'
             reading_page(p['path'],meta,body,lang,links,kicker=tr(p['category'],EN_PROJECTS[p['id']][2],lang))
-        meta,body=load('content/projects/league-of-legends.md')
-        if lang=='en':em,body=load('content/en/league-of-legends.md');meta={**meta,**em}
-        reading_page('/projects/league-of-legends/',meta,body.replace('__ORIGINAL_LOL_URL__',quote(url(lol['path'],lang),safe='/')),lang,kicker=tr('项目回看','PROJECT REVISIT',lang))
+        meta, body = ({**draft_meta, **draft_meta_en}, draft_body_en) if lang == 'en' else (draft_meta, draft_body)
+        links = (
+            '<a class="button" href="/site-assets/league-draft/index.html#demo">'
+            + tr('打开 BP 看板', 'Open draft demo', lang) + '</a>'
+            + f'<a class="button secondary" href="{quote(url(lol["path"], lang), safe="/")}">'
+            + tr('2020 年项目原文', 'Read the 2020 article', lang) + '</a>'
+        )
+        reading_page(draft_card['path'], meta, body.replace('__ORIGINAL_LOL_URL__', quote(url(lol['path'], lang), safe='/')), lang, links, kicker=tr('游戏分析','GAME ANALYTICS',lang))
         meta,body=load('content/'+('en' if lang=='en' else 'pages')+'/about.md')
         intro,rest=body.split('## Personal projects' if lang=='en' else '## 个人项目',1)
         before,_=render_markdown(intro,lang);after,_=render_markdown(('## Personal projects' if lang=='en' else '## 个人项目')+rest,lang)
