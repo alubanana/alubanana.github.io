@@ -1,5 +1,5 @@
 ---
-title: Revisiting my League of Legends project from Columbia
+title: Match Prediction and Draft Analysis in Professional League of Legends
 description: In 2020 we tried to call the winner from the draft. After BLG won Worlds, I went back to the project with a different question about the next pick.
 date: 2020-12-06
 updated: 2026-11-30
