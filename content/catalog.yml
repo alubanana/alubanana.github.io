@@ -6,30 +6,32 @@ github: https://github.com/alubanana
 linkedin: https://www.linkedin.com/in/annan-chen-1227b5138/
 projects:
   - id: tech-research
-    title: 科技研究与可视化分析
+    title: 科技研究雷达
     official_title: AI辅助科技研究与可视化分析
     category: 研究工具
     year: '2026'
-    summary: 整理技术进展、论文和公司资料，按版本保存研究判断。
+    summary: 10 个技术方向、18 家公司，以及对应的论文、公告和研究记录。
     image: /site-assets/tech-research.png
     image_alt: 科技研究网站的方向与公司比较页面
     path: /projects/tech-research/
     source: content/projects/tech-research.md
     stack: Python / JavaScript
     demo: https://alubanana.github.io/tech-research-dashboard/
+    demo_label: [打开研究雷达, Open research radar]
     repo: https://github.com/alubanana/tech-research-dashboard
   - id: ai-memory
-    title: AI对话记忆与知识管理
+    title: AI 对话记忆
     official_title: 个人AI助手记忆与知识管理
     category: AI 工具
     year: '2026'
-    summary: 支持对话增量导入、资料版本检查和主题状态管理。
+    summary: 本地记录对话和笔记的已读版本，文件有改动时重新标记。
     image: /site-assets/ai-memory.png
     image_alt: AI记忆工具的来源版本和阅读记录演示
     path: /projects/ai-memory/
     source: content/projects/ai-memory.md
     stack: Python / SQLite
     demo: https://alubanana.github.io/ai-context-memory/
+    demo_label: [查看运行示例, Open working example]
     repo: https://github.com/alubanana/ai-context-memory
 legacy:
   LOL-Analysis:

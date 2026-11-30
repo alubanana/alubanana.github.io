@@ -96,8 +96,16 @@ def main():
     assert all(s in lol for s in ['98.81%', '99.13%', '56.17%', '94.05%', '6369', '以下实验数字来自2020年结题报告'])
     for route in ('projects/league-of-legends/index.html', 'en/projects/league-of-legends/index.html'):
         project = (OUT / route).read_text(encoding='utf-8')
-        assert '/site-assets/league-draft/index.html#demo' in project
+        lang = 'en' if route.startswith('en/') else 'zh'
+        prefix = 'en/' if lang == 'en' else ''
+        replay = f'/site-assets/league-draft/index.html?lang={lang}#replay'
+        assert replay in project and f'?lang={lang}#demo' in project
+        assert '62.31%' in project and '58.98%' in project
         assert '/site-assets/league-draft/source.zip' in project
+        for listing in ('index.html', 'projects/index.html'):
+            cards = (OUT/prefix/listing).read_text(encoding='utf-8')
+            for target in (replay, 'https://alubanana.github.io/tech-research-dashboard/', 'https://alubanana.github.io/ai-context-memory/'):
+                assert f'class="card-link" href="{target}" data-event="demo_open"' in cards
     assert (OUT/'.nojekyll').exists()
     if issues: raise SystemExit('\n'.join(issues))
     print(json.dumps({'status':'passed','html_documents':len(docs),'legacy_routes':7,'project_details':3,'notes':2,'checked':'local links, images, anchors, XML, metadata, source boundaries and legacy route coverage'},ensure_ascii=False))

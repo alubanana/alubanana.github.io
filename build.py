@@ -109,8 +109,8 @@ def reading_page(path,meta,body,lang,links='',kicker=''):
     page(path,meta['title'],'<div class="article-wrap">'+content+f'<div class="reading-layout"><article class="prose">{rendered}</article>{side}</div></div>',lang,meta.get('description',''),article=True,math=meta.get('mathjax',False))
 
 EN_PROJECTS={
-'tech-research':('Technology research radar','Technical progress, papers and companies, with a history of research judgments.','Research tool'),
-'ai-memory':('AI conversation memory','Incremental imports, source versions and current topic state for long-running AI work.','AI tool'),
+'tech-research':('Technology research radar','Research on 18 companies across 10 fields, with papers, company disclosures and dated assessments.','Research tool'),
+'ai-memory':('AI conversation memory','A local tool that tracks which conversations and notes have changed since the last review.','AI tool'),
 'LOL-Analysis':('League of Legends: prediction & clusters','Compare match prediction models and champion groups using professional match data.','Game analytics'),
 'Hey-Tea-Operation-Simulation':('HEYTEA: ordering the queue','Discrete-event simulation of online and in-store order priorities.','Simulation'),
 'LSTM-Prediction-on-Private-Equity':('Private equity cash flow forecasting','Sequence models and macroeconomic features for fund contribution forecasts.','Time series'),
@@ -122,7 +122,14 @@ EN_PROJECTS={
 def card(p,lang):
     english = p.get('english') or EN_PROJECTS[p['id']]
     title,summary,category=english if lang=='en' else (p['title'],p['summary'],p['category'])
-    return f'<article class="project-card" data-project data-category="{p["filter"]}" data-search="{E(title+" "+summary+" "+category+" "+p["id"]+" "+english[0])}"><a class="project-image" href="{url(p["path"],lang)}" aria-label="{E(title)}">{artwork(p["id"])}</a><div class="project-card-body"><p class="meta">{E(p["year"])} <span>/</span> {E(category)}</p><h3><a href="{url(p["path"],lang)}">{E(title)}</a></h3><p>{E(summary)}</p><a class="card-link" href="{url(p["path"],lang)}">{tr("查看项目","Read project",lang)} {icon("arrow")}</a></div></article>'
+    detail = url(p['path'],lang)
+    action, label, tracking = detail, tr('查看项目','Read project',lang), ''
+    if 'demo' in p:
+        action = p['demo'].format(lang=lang)
+        label = tr(*p['demo_label'],lang)
+        tracking = ' data-event="demo_open"'
+    search = ' '.join((title, summary, category, p['id'], english[0], p.get('keywords', '')))
+    return f'<article class="project-card" data-project data-category="{p["filter"]}" data-search="{E(search)}"><a class="project-image" href="{detail}" aria-label="{E(title)}">{artwork(p["id"])}</a><div class="project-card-body"><p class="meta">{E(p["year"])} <span>/</span> {E(category)}</p><h3><a href="{detail}">{E(title)}</a></h3><p>{E(summary)}</p><a class="card-link" href="{E(action)}"{tracking}>{E(label)} {icon("arrow")}</a></div></article>'
 
 JOURNEY=yaml.safe_load((ROOT/"content/timeline.yml").read_text(encoding="utf-8"))["timeline"]
 ORGANIZATIONS={
@@ -145,7 +152,7 @@ def timeline(lang):
     return '<section class="journey" aria-labelledby="journey">'+f'<div class="section-head"><h2 id="journey">{tr("经历","Journey",lang)}</h2><span class="meta">2012 → NOW</span></div><ol class="journey-timeline">'+rows+'</ol></section>'
 
 GUIDES={
-'LOL-Analysis':(['赛事数据','英雄表示','两类预测任务','独立评估'],['Match data','Champion features','Two prediction tasks','Evaluation'],'对局指标模型包含赛后信息，测试准确率约97%—99%；只使用阵容分组计数时约52%—56%。阅读时要先区分这两个任务。结题报告采用20个常规聚类和1个补充分组，形成42维阵容输入；2026年回看另列评估改进。','The match-statistics task includes post-match information and reaches roughly 97–99% test accuracy; composition group counts reach about 52–56%. These are different tasks. The final report uses 20 regular clusters plus a fallback group, giving 42 composition features. The dated revisit discusses evaluation improvements.'),
+'LOL-Analysis':(['赛事数据','英雄表示','两类预测任务','独立评估'],['Match data','Champion features','Two prediction tasks','Evaluation'],'2020 年阵容模型的最高准确率为 56.17%。2026 年按比赛日期重跑，在后来 1,621 场比赛里，用战队历史预测胜负的准确率为 62.31%，加入具体英雄与位置后为 58.98%。','The best lineup model in the 2020 report reached 56.17% accuracy. In the 2026 chronological rerun, team history alone scored 62.31% on the 1,621 later games. Adding champions and roles brought accuracy to 58.98%.'),
 'Hey-Tea-Operation-Simulation':(['线上 / 门店到达','订单队列','服务优先级 θ','收入 / 等待时间'],['Online / store arrivals','Order queues','Priority parameter θ','Revenue / waiting time'],'项目用离散事件模拟比较两类订单的服务顺序。收入、等待时间和惩罚后收入对应不同目标，不能共用一个“最优”结论。原文惩罚后收入小节写θ=0.1，政策建议写θ=0.8；结果部分还混入一段LSTM文字，均保留供复核。','A discrete-event model compares priorities for online and in-store orders. Revenue, waiting time and penalized revenue are different objectives. The original reports θ=0.1 in the penalized-revenue section but recommends θ=0.8 later. An unrelated LSTM paragraph also appears in its results; both are retained in the archive.'),
 'LSTM-Prediction-on-Private-Equity':(['季度现金流','插值与扰动','LSTM系列模型','训练 / 测试比较'],['Quarterly cash flow','Interpolation + noise','LSTM model variants','Train / test comparison'],'项目比较LSTM、Encoder–Decoder、CNN–LSTM和ConvLSTM等结构。原始季度基准经过插值及高斯噪声处理，得到更密的序列；这些点没有增加真实独立观测。阅读结果时，需要把数据构造、模型比较与真实基金现金流的验证分开。','The project compares LSTM, encoder–decoder, CNN–LSTM and ConvLSTM variants. Quarterly benchmark data is interpolated and perturbed with Gaussian noise. The denser sequence does not add independent real observations; data construction and model comparisons need to be distinguished from validation on actual fund cash flows.'),
 'NBA-Database-Design':(['NBA资料','关系数据库','SQL查询','Flask界面'],['NBA records','Relational database','SQL queries','Flask interface'],'从球员、球队、教练与球馆的关系设计，到SQL查询和Web界面，是本项目的主要链路。页面中的赛程、新闻和云端演示均属于当年版本。历史数据库口令已隐去，查询代码和正文继续保留。','The project connects a relational design for players, teams, coaches and stadiums to SQL queries and a Flask interface. Schedules, news and the cloud demo belong to the historical version. A legacy database password has been removed; queries and article text remain available.'),
@@ -155,10 +162,11 @@ GUIDES={
 
 def overview(slug,lang):
     zh,en,ztext,etext=GUIDES[slug]
+    guide_date = '2026.11.30' if slug == 'LOL-Analysis' else '2026.11.01'
     labels=en if lang=='en' else zh
     nodes=''.join(f'<div><span>0{i+1}</span><strong>{E(label)}</strong></div>' for i,label in enumerate(labels))
     source = '<a href="https://www.archives.gov/electoral-college/2020">'+tr('2020年实际结果','2020 official outcome',lang)+' ↗</a>' if slug=='Election-Prediction' else ''
-    return f'<section class="reading-guide" aria-labelledby="guide"><p class="eyebrow">2026.11.01 / {tr("阅读导引","READING GUIDE",lang)}</p><h2 id="guide">{tr("项目概览","Project overview",lang)}</h2><div class="flow-diagram">{nodes}</div><p>{E(tr(ztext,etext,lang))}</p>{source}</section>'
+    return f'<section class="reading-guide" aria-labelledby="guide"><p class="eyebrow">{guide_date} / {tr("阅读导引","READING GUIDE",lang)}</p><h2 id="guide">{tr("项目概览","Project overview",lang)}</h2><div class="flow-diagram">{nodes}</div><p>{E(tr(ztext,etext,lang))}</p>{source}</section>'
 
 def main():
     legacy=[]
@@ -180,8 +188,12 @@ def main():
         'english': (draft_meta_en['title'], draft_meta_en['description'], EN_PROJECTS[lol['id']][2]),
         'path': draft_meta['path'],
         'year': str(draft_meta['updated'])[:4],
+        'demo': '/site-assets/league-draft/index.html?lang={lang}#replay',
+        'demo_label': ('打开 BP 看板','Open draft board'),
+        'keywords': 'LoL BP 英雄联盟 BLG GEN Worlds',
     }
-    all_projects = recent + [draft_card] + [item for item in legacy if item['id'] != lol['id']]
+    featured = [draft_card, *recent]
+    all_projects = featured + [item for item in legacy if item['id'] != lol['id']]
     translations=[]
     for lang in ('zh','en'):
         for item in legacy:
@@ -209,9 +221,8 @@ def main():
         def note_rows():
             return ''.join(f'<a class="note-row" href="{url(n["path"],lang)}"><div><span class="meta">{E(n["date"])}</span><h3>{E(n["title"])}</h3><p>{E(n["description"])}</p></div>{icon("arrow")}</a>' for n in notes)
         intro=tr(CONFIG['intro'],'I work in game analytics and build AI applications. This is a collection of projects, development notes and earlier data science work.',lang)
-        featured=[recent[0],recent[1],draft_card]
         hero=f'<section class="hero"><div><p class="eyebrow">DATA / GAMES / AI</p><h1>{tr("陈安楠","Annan Chen",lang)}<span>{tr("Annan Chen","陈安楠",lang)}</span></h1><p class="hero-intro">{E(intro)}</p><div class="hero-actions"><a class="button" href="{url("/projects/",lang)}">{tr("浏览项目","Explore projects",lang)} {icon("arrow")}</a><a class="text-link" href="{url("/about/",lang)}">{tr("关于我","About me",lang)} ↗</a></div></div><a class="hero-lab" href="{url("/projects/tech-research/",lang)}" aria-label="{tr("科技周期研究","Technology research radar",lang)}"><div class="lab-orbit"><span class="orbit orbit-one"></span><span class="orbit orbit-two"></span><span class="orbit orbit-three"></span><strong>2036</strong><span class="lab-node n1">AI</span><span class="lab-node n2">ENERGY</span><span class="lab-node n3">BIO</span><span class="lab-node n4">ROBOTICS</span></div><div class="lab-caption"><span>{tr("科技周期研究","TECHNOLOGY RADAR",lang)}</span>{icon("arrow")}</div></a></section>'
-        radar=f'<section class="radar-feature"><div><p class="eyebrow">LIVE DEMO / 2026.11.01</p><h2>{tr("科技周期研究","Technology research radar",lang)}</h2><p>{tr("从技术进展、公司与论文，查看不同方向的证据与判断。","Explore evidence and judgments across technical progress, companies and papers.",lang)}</p><div class="radar-counts"><span><b>5</b>{tr("主线","themes",lang)}</span><span><b>10</b>{tr("方向","directions",lang)}</span><span><b>18</b>{tr("公司","companies",lang)}</span></div><a class="button light" data-event="demo_open" href="{recent[0]["demo"]}">{tr("打开研究雷达","Open the radar",lang)} ↗</a></div><a class="radar-art" href="{recent[0]["demo"]}" data-event="demo_open" aria-label="{tr("打开科技研究演示","Open technology research demo",lang)}">{artwork("tech-research")}</a></section>'
+        radar=f'<section class="radar-feature"><div><p class="eyebrow">LIVE DEMO / 2026.11.01</p><h2>{tr("科技周期研究","Technology research radar",lang)}</h2><p>{tr("公开样本收录 44 条技术与公司事件、31 项研究。","The public snapshot includes 44 events and 31 research entries.",lang)}</p><div class="radar-counts"><span><b>5</b>{tr("主线","themes",lang)}</span><span><b>10</b>{tr("方向","directions",lang)}</span><span><b>18</b>{tr("公司","companies",lang)}</span></div><a class="button light" data-event="demo_open" href="{recent[0]["demo"]}">{tr("打开研究雷达","Open the radar",lang)} ↗</a></div><a class="radar-art" href="{recent[0]["demo"]}" data-event="demo_open" aria-label="{tr("打开科技研究演示","Open technology research demo",lang)}">{artwork("tech-research")}</a></section>'
         home=hero+f'<section class="section"><div class="section-head"><h2>{tr("项目选集","Selected projects",lang)}</h2><a href="{url("/projects/",lang)}">{tr("全部项目","All projects",lang)} ↗</a></div><div class="project-grid">'+''.join(card(p,lang) for p in featured)+'</div></section>'+radar+f'<section class="section"><div class="section-head"><h2>{tr("笔记","Notes",lang)}</h2></div>{note_rows()}</section>'
         page('/',tr('陈安楠 · 项目与笔记','Annan Chen · Projects & notes',lang),home,lang,intro)
         filters=''.join(f'<button type="button" data-filter="{value}" aria-pressed="{str(value=="all").lower()}">{label}</button>' for value,label in [('all',tr('全部','All',lang)),('ai','AI'),('data',tr('数据分析','Data',lang)),('web','Web')])
@@ -229,8 +240,8 @@ def main():
             reading_page(p['path'],meta,body,lang,links,kicker=tr(p['category'],EN_PROJECTS[p['id']][2],lang))
         meta, body = ({**draft_meta, **draft_meta_en}, draft_body_en) if lang == 'en' else (draft_meta, draft_body)
         links = (
-            '<a class="button" href="/site-assets/league-draft/index.html#demo">'
-            + tr('打开 BP 看板', 'Open draft demo', lang) + '</a>'
+            f'<a class="button" data-event="demo_open" href="{draft_card["demo"].format(lang=lang)}">'
+            + tr(*draft_card['demo_label'],lang) + '</a>'
             + f'<a class="button secondary" href="{quote(url(lol["path"], lang), safe="/")}">'
             + tr('2020 年项目原文', 'Read the 2020 article', lang) + '</a>'
         )
@@ -251,6 +262,11 @@ def main():
     for route,content in PAGES.items():
         target=OUT/route.lstrip('/')/'index.html';target.parent.mkdir(parents=True,exist_ok=True);target.write_text(content,encoding='utf-8')
     shutil.copytree(ROOT/'site_assets',OUT/'site-assets',dirs_exist_ok=True)
+    # Connect the standalone board's language control to links from the bilingual site.
+    board = OUT/'site-assets/league-draft/index.html'
+    board_html = board.read_text(encoding='utf-8')
+    assert board_html.count('</body>') == 1 and 'id="language"' in board_html
+    board.write_text(board_html.replace('</body>', '<script src="site-language.js"></script></body>'), encoding='utf-8')
     shutil.copytree(ROOT/'images',OUT/'images',dirs_exist_ok=True,ignore=shutil.ignore_patterns('.DS_Store','Thumbs.db'))
     for f in ROOT.glob('google*.html'):shutil.copyfile(f,OUT/f.name)
     (OUT/'.nojekyll').write_text('',encoding='utf-8')

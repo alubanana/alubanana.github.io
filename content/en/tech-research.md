@@ -1,25 +1,21 @@
 ---
 title: Technology research radar
-description: An interactive view of technical progress, companies and research judgments.
+description: Papers, company disclosures and dated assessments across 10 technology fields.
 date: 2026-11-01
 ---
 
-An interactive research site for tracking technical progress, papers and companies. Records retain their original sources, event dates and reading scope. Changes to judgments are saved as versions for later comparison.
+The November 1, 2026 snapshot covers 18 companies, 44 events and 31 research entries across five themes: wearable AI, real-world automation, digital experiences, treatment and rehabilitation, and power supply.
 
-## Explore the radar
+## Research records
 
-The public sample covers **5 themes, 10 technology directions and 18 companies**, with **44 events and 31 research entries**, as of **November 1, 2026**. The interface includes a theme map, scenario assumptions, risks, a relationship graph, historical checks, companies, milestones, papers and research criteria.
+Smart-glasses sales tell us how many units people bought. Whether buyers still use the AI features three months later takes retention data. Each theme lists the evidence to date and the next measurement worth tracking.
 
-The sample is published as a static snapshot. An incremental check date records a completed review; opening the page does not update its evidence.
+Paper records include the task, sample and comparison conditions. [Company profiles](https://alubanana.github.io/tech-research-dashboard/#view/companies) link products and funding events to public disclosures. The scenario tool uses manually assigned priors and evidence scores to compare the outcomes of different assumptions.
 
-## Evidence and judgments
+![Technology radar showing research fields and companies](/site-assets/tech-research.png)
 
-Company announcements, paper results and research judgments are recorded separately. Experiments retain the task, sample and comparison conditions. The reading scope identifies full text or abstract.
+## Previous assessments
 
-Scenario calculations use explicit human assumptions and evidence scores. Definitions, counterevidence and sensitivity ranges accompany the output. Previous inputs remain available when comparing versions.
+Each update saves the event definition, evidence and assessment at the time. Comparing versions shows which new source or changed assumption prompted a revision.
 
-## Implementation
-
-Python checks fields, dates and references, then builds a static page. JavaScript provides filtering, company details, watchlists, JSON export and scenario calculations. I define the research questions and information structure; AI helps implement the code.
-
-Related note: [Sources and updates in technology research](/notes/research-records/).
+[Development note on research sources and updates](/notes/research-records/)

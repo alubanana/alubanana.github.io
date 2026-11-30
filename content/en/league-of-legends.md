@@ -1,86 +1,43 @@
 ---
 title: League of Legends Draft Rehearsal
-description: Replay Worlds 2026 drafts, practice against a model and compare the next moves after an alternate pick.
+description: All four BLG–Gen.G drafts from Worlds 2026, with alternate picks and practice against a model.
 date: 2020-12-06
-updated: 2026-11-27
+updated: 2026-11-30
 kind: Project revisit
 ---
 
-A Columbia University course team project from 2020, followed by a temporal reanalysis and an interactive draft rehearsal for Worlds 2026.
+## BLG vs. Gen.G · Worlds 2026 final
 
-## 2026 Worlds draft rehearsal
+The board follows the recorded picks and bans from all four games. At each decision with a move still to come, it compares the actual pick or ban with an alternative and ranks the five most likely next moves. [Draft practice](/site-assets/league-draft/index.html?lang=en#demo) opens at the last pick of Game 3, with an option to start a fresh game against the model.
 
-[Compare two draft branches](/site-assets/league-draft/index.html#replay) · [Method and backtests](/site-assets/league-draft/index.html#method) · [Download source and README](/site-assets/league-draft/source.zip)
+The expanded model uses draft histories from 2,138 professional games across five regional leagues and three international events. Each forecast uses only earlier matches and draft decisions. The table shows how often the actual pick or ban appeared in the top five.
 
-The demo opens just before BLG’s final pick in Game 3 against Gen.G. It applies the series restrictions and ranks the available champions using 94 pre-final Worlds games on patch 26.20. Each candidate shows its patch and team evidence. You can try the pick with an adjustable practice timer or start a new BO1, BO3 or BO5 draft.
-
-**Play vs model** starts from an empty board. Choose BLG or Gen.G, then take your turns while the model predicts and samples the other team’s picks and bans. The forecast updates with the draft state and uses team and roster history from earlier professional games.
-
-**Replay comparison** opens at Gen.G’s first pick in Game 3. Replace the recorded pick in one branch and compare BLG’s five most likely responses side by side. Each branch shows the recorded next move for reference and the available history behind its forecast. You can move to another turn in any of the four games.
-
-The expanded dataset covers 2,138 games from five regional leagues and three international events. On the same 340 held-out Worlds turns, the expanded model lowered log loss from 3.17 to 3.06. Top-five retrieval moved from 52.1% to 50.6%, compared with 36.5% for the version-and-team frequency baseline. On an earlier-patch-to-MSI transfer test, the expanded model retrieved 42.3% in the top five, compared with 32.2% for the frequency baseline. The demo uses the expanded model, selected by log loss on validation series before the Worlds test.
-
-The 2020 team project used PCA and clustering on professional match statistics, then tested match prediction from completed lineups. When I re-ran the 2020 data with chronological splits in November 2026, champion features did not consistently improve on a team-history baseline. The draft rehearsal takes the next step by asking what evidence is available before the lineup is complete. I built this update with AI assistance.
-
-## 2020 team project
-
-The figures below come from the original final report.
-
-## Prediction tasks
-
-| Task | Inputs | Result |
-|---|---|---|
-| Match-statistics prediction | Gold, kills and objectives, including post-match information | Approximately 97–99% test accuracy |
-| Composition prediction | Counts of champion groups selected by each side | Approximately 52–56% test accuracy |
-
-The first task includes information available only late in or after the match, which helps explain its high accuracy. A pre-match model needs to remove those fields and be evaluated again.
-
-## Data preparation
-
-The source was Oracle's Elixir's 2020 professional match data: 77,424 rows and 105 columns. A match normally includes ten player rows and two team rows.
-
-Team records were combined by match, leaving 6,369 matches after cleaning. Player statistics were aggregated by champion for dimensionality reduction and clustering.
-
-## Champion clusters
-
-The team aggregated 54 features separately in wins and losses to produce 108 features. Four principal components retained 94.05% of variance, followed by K-Means clustering.
-
-The final report selected 20 regular clusters plus fallback label 20 for champions outside those clusters. The encoding therefore has 21 positions. Summing the five one-hot vectors per team and concatenating both sides produces 42 composition features.
-
-The repository contains multiple experiments. The win/loss grouping section in `pca_cluster.py` uses ten groups; this page follows the final report and Appendix B's 20-plus-one definition.
-
-![Champion clusters from the original project](/images/lol/lol5.png)
-
-## Model results
-
-Test accuracy recorded on pages 3–4 of the final report:
-
-| Model | Match statistics, including post-match information | Composition |
+| Test set | Patch and team frequency | Expanded model |
 |---|---:|---:|
-| Lasso logistic regression | 98.81% | 53.74% |
-| Decision tree | 98.18% | — |
-| SVM | 99.13% | 51.85% |
-| KNN | 96.86% | 52.79% |
-| Random forest | 99.06% | 54.17% |
-| Neural network | 98.74% | 56.17% |
+| 340 held-out Worlds decisions | 36.5% | 50.6% |
+| All 71 MSI games, trained on earlier patches | 32.2% | 42.3% |
 
-The composition model retains group counts rather than individual champions, positions or pick order. Results use a single random split, so differences between models still need stability checks.
+The earlier model retrieved 52.1% of the Worlds decisions in its top five. The expanded model scored slightly lower on that measure and assigned better probabilities overall. Log loss fell from 3.17 to 3.06. [Methods and backtests](/site-assets/league-draft/index.html?lang=en#method) · [Source and README](/site-assets/league-draft/source.zip)
 
-## Evaluation improvements
+## How much did the lineup add?
 
-- Define separate pre-match, ten-minute and fifteen-minute tasks, each using information available at that time.
-- Hold out matches by time or patch. Fit champion aggregates, scaling, PCA and clustering inside the training window.
-- Add roles, champion identities, patches, teams and player history. Compare a team-strength baseline with the added value of composition.
-- Compare multiple time windows using AUC, log loss and probability calibration. Report sample sizes and uncertainty for sparse matchups.
+In our 2020 Columbia course project, we predicted match winners from the champion groups on each team. Our best lineup model reached 56.17% accuracy. Always picking blue would have scored 55.15% on the same 1,273 games saved in the notebook. The model got 13 more games right.
 
-## Group matchups
+In November 2026, I reran the experiment on the original match data in chronological order. I trained on January–June 2020, selected the settings on July, then refit on January–July. The table covers the remaining 1,621 games from August through November. Each team's record includes only games played before the match date.
 
-The project also counted historical win rates between champion groups to explore alternatives during pick/ban. Those counts are affected by teams, players, patches and sample sizes. Assessing a pick's effect requires additional controls.
+| Pre-match input | Winner accuracy | Log loss (lower is better) |
+|---|---:|---:|
+| Always predict blue | 52.99% | 0.6914 |
+| Team history | 62.31% | 0.6499 |
+| Team history + champion groups | 61.75% | 0.6573 |
+| Team history + champions and roles | 58.98% | 0.6692 |
 
-## Materials
+Team history alone performed best on this test. The lineup features also gave inconsistent gains in three earlier windows. The draft board predicts a team’s next pick or ban during the draft.
 
-- [Repository](https://github.com/alubanana/League_of_League_Ban_Pick_Analysis)
-- [Final report](https://github.com/alubanana/League_of_League_Ban_Pick_Analysis/blob/master/BA_Final_Project_Report_Group7.pdf)
-- [PCA and clustering](https://github.com/alubanana/League_of_League_Ban_Pick_Analysis/blob/master/Code%20%26%20Data/pca_cluster.py)
-- [R models](https://github.com/alubanana/League_of_League_Ban_Pick_Analysis/blob/master/Code%20%26%20Data/BA%20project%20predicting%20models.R) and [classification notebook](https://github.com/alubanana/League_of_League_Ban_Pick_Analysis/blob/master/Code%20%26%20Data/Prediction_model_SVM_KNN_NN.ipynb)
-- [Full original article and Chinese translation](__ORIGINAL_LOL_URL__)
+## The 2020 course project
+
+The original team report covered 6,369 games. We summarized 54 statistics per champion separately for wins and losses. The first four principal components explained 94.05% of the variance. Each team's lineup had 21 group counts, for 42 features in total.
+
+A separate experiment used gold, kills and objectives from completed games. Logistic regression reached 98.81% test accuracy and SVM reached 99.13%. Those statistics were available only after draft time.
+
+[Team repository](https://github.com/alubanana/League_of_League_Ban_Pick_Analysis) · [Final report (PDF)](https://github.com/alubanana/League_of_League_Ban_Pick_Analysis/blob/master/BA_Final_Project_Report_Group7.pdf)
