@@ -7,8 +7,8 @@ timeline:
     detail: {zh: 高中 · 福州, en: High school · Fuzhou}
     logos: [fuzhou]
     record:
-      zh: 2012年至2015年，我在福州一中读高中。之后离开福州，到深圳读大学。
-      en: I attended Fuzhou No. 1 High School from 2012 to 2015, before moving to Shenzhen for university.
+      zh: 在福州一中念完高中，也是在这之后第一次离开家，跑到深圳上大学。
+      en: Spent high school at Fuzhou No. 1 before leaving home for university in Shenzhen.
   - period: 2015—2019
     id: shenzhen
     icon: school
@@ -17,8 +17,8 @@ timeline:
     detail: {zh: 工商管理学士 · 国际供应链和物流管理, en: BBA · Global Supply Chain and Logistics Management}
     logos: [cuhksz]
     record:
-      zh: 2015年到深圳，在港中深学习国际供应链和物流管理，2019年取得工商管理学士学位。同年赴纽约，继续学习运筹学。
-      en: I moved to Shenzhen in 2015 to study Global Supply Chain and Logistics Management at CUHK-Shenzhen, graduating with a BBA in 2019. Later that year, I moved to New York to study operations research.
+      zh: 在港中深读了四年国际供应链和物流管理。本科毕业那年还没想太死以后只走哪条路，挑了个偏数据的方向，去纽约继续念运筹学。
+      en: Four years at CUHK-Shenzhen studying Global Supply Chain and Logistics Management. I wasn't ready to lock into one narrow track after graduation, so I picked a data-heavy degree and headed to New York for operations research.
   - period: 2018.04—08
     id: tencent
     icon: work
@@ -27,8 +27,8 @@ timeline:
     detail: {zh: 商业分析实习 · 深圳, en: Business analytics internship · Shenzhen}
     logos: [tencent]
     record:
-      zh: 2018年在深圳的腾讯IEG做商业分析实习。后来整理的英雄联盟赛事研究保留在项目库中，包含当年的模型、结果，以及2026年的回看。
-      en: I interned in business analytics at Tencent IEG in Shenzhen in 2018. My later League of Legends match study is in the project archive, with the original models and results alongside a 2026 revisit.
+      zh: 第一次近距离接触游戏行业，是在深圳腾讯 IEG 做商业分析实习。虽然后来绕了一圈才正式回到这个行业，但当年那点兴趣一直没断——项目库里的英雄联盟赛事研究，就是后来顺着这股劲做出来的。
+      en: My first close look at the game industry was a business analytics internship at Tencent IEG in Shenzhen. It took a long detour before I actually returned to games, but the interest stuck—the League of Legends study in the archive came straight out of that.
     links:
       - path: /projects/league-of-legends/
         label: {zh: 英雄联盟赛事研究, en: League of Legends study}
@@ -40,8 +40,8 @@ timeline:
     detail: {zh: 商业分析实习 · 上海, en: Business analytics internship · Shanghai}
     logos: [coca-cola]
     record:
-      zh: 2019年夏天在上海的可口可乐做商业分析实习。同年赴纽约，在哥伦比亚大学继续学习运筹学。
-      en: I spent the summer of 2019 in Shanghai as a business analytics intern at Coca-Cola. Later that year, I moved to New York to study operations research at Columbia.
+      zh: 2019 年夏天在上海可口可乐做了段商业分析实习，算是出国念书前换了个完全不同的消费品视角。夏天一过，就打包去了纽约。
+      en: Spent the summer of 2019 interning in business analytics at Coca-Cola in Shanghai—a very different consumer-goods lens right before packing up for New York.
   - period: 2019—2020
     id: columbia
     icon: school
@@ -50,8 +50,8 @@ timeline:
     detail: {zh: 运筹学硕士 · 纽约, en: MS in Operations Research · New York}
     logos: [columbia]
     record:
-      zh: 在哥大学习运筹学期间，做过预测建模、数据库和Web应用项目。项目库中保留了私募基金现金流预测、NBA数据库，以及中央公园松鼠观察记录应用的原文与代码入口。
-      en: While studying operations research at Columbia, I worked on predictive models, databases and web applications. The archive retains articles and code links for private equity cash flow forecasting, an NBA database and a Central Park squirrel sightings application.
+      zh: 在纽约读运筹学那一年，上了不少建模和工程课，也借着作业顺手研究了一堆自己感兴趣的东西——从私募现金流、NBA 数据库，到中央公园里到处乱跑的松鼠。当年的文章和代码都还留在项目库里。
+      en: A fast year studying operations research in New York, mixing modeling classes with side topics I actually cared about—from private equity cash flows and NBA databases to mapping squirrels in Central Park. The original write-ups and code are still in the archive.
     links:
       - path: /archive/
         label: {zh: 查看当年的项目, en: Browse the project archive}
@@ -63,8 +63,8 @@ timeline:
     detail: {zh: 企业客户增长、营销分析与预测建模 · 纽约 → 多伦多（2024.02）, en: 'Business customer growth, marketing analytics and predictive modeling · New York → Toronto (Feb 2024)'}
     logos: [exl, amex]
     record:
-      zh: 在EXL负责美国运通企业客户业务的数据分析，工作涉及客户增长、营销分析和预测建模。2024年2月从美国搬到多伦多，继续这段工作，直到2026年初。
-      en: At EXL, I worked on analytics for American Express business customers, covering growth, marketing analytics and predictive modeling. I moved from the United States to Toronto in February 2024 and continued in this role until early 2026.
+      zh: 在 EXL 做了近五年美国运通的企业客户分析，围绕增长、营销和预测模型打磨了一整套实战基本功。2024 年 2 月从纽约搬到多伦多，继续做这份工作，直到 2026 年初决定回国换一种生活试试。
+      en: Nearly five years at EXL working on American Express business customer analytics—growth, marketing, and predictive modeling. Moved from New York to Toronto in February 2024 and stayed on the same work until early 2026, when I decided to move back and try a different chapter.
   - period: 2026.02—NOW
     id: guangzhou
     icon: pin
@@ -73,10 +73,10 @@ timeline:
     detail: {zh: 回国 · 游戏数据分析与个人AI项目, en: Returned to China · Game analytics and personal AI projects}
     logos: [netease]
     record:
-      zh: 2026年2月回国，目前在广州从事游戏数据分析。工作之外，持续开发科技研究网站和AI对话记忆工具，项目的公开演示与开发记录都收录在这里。
-      en: I returned to China in February 2026 and now work in game analytics in Guangzhou. Outside work, I develop a technology research radar and an AI conversation memory tool. Their public demos and development notes are collected on this site.
+      zh: 2026 年 2 月从北美回到广州，总算跨进了之前念叨过很久的游戏行业，做游戏数据分析。工作之外顺手搭了科技研究雷达和 AI 对话记忆两个工具，演进记录和演示都挂在这个站上。
+      en: Returned to Guangzhou in February 2026 and finally stepped into game analytics. Outside work, I've been building the technology research radar and the AI conversation memory tool—both live here along with how they evolved.
     links:
       - path: /projects/tech-research/
-        label: {zh: 科技研究网站, en: Technology research radar}
+        label: {zh: 科技研究雷达, en: Technology research radar}
       - path: /projects/ai-memory/
         label: {zh: AI对话记忆, en: AI conversation memory}

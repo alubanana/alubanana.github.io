@@ -1,7 +1,7 @@
 name: 陈安楠
 english_name: Annan Chen
 site_url: https://alubanana.github.io
-intro: 我从事游戏数据分析，业余开发AI应用。这里收录个人项目、开发笔记和早期的数据分析作品。
+intro: 白天在广州做游戏数据分析，其余时间爱研究些有的没的——从十年后的前沿技术，到“怎么让 AI 别老忘掉我上次改过的文件”，再顺手把它们做成能点开用的东西。这里放着我最近在折腾的项目、开发笔记，以及几年前念书时的旧作业。
 github: https://github.com/alubanana
 linkedin: https://www.linkedin.com/in/annan-chen-1227b5138/
 projects:
@@ -10,7 +10,7 @@ projects:
     official_title: AI辅助科技研究与可视化分析
     category: 研究工具
     year: '2026'
-    summary: 10 个技术方向、18 家公司，以及对应的论文、公告和研究记录。
+    summary: 挑了 10 个技术方向、18 家公司，按论文、公告和真实进展持续跟踪，也留着每次改主意的记录。
     image: /site-assets/tech-research.png
     image_alt: 科技研究网站的方向与公司比较页面
     path: /projects/tech-research/
@@ -24,7 +24,7 @@ projects:
     official_title: 个人AI助手记忆与知识管理
     category: AI 工具
     year: '2026'
-    summary: 本地记录对话和笔记的已读版本，文件有改动时重新标记。
+    summary: 换新对话时 AI 总会漏掉刚改过的笔记，这个本地工具给每份资料记已读版本，一有改动就重新标出来。
     image: /site-assets/ai-memory.png
     image_alt: AI记忆工具的来源版本和阅读记录演示
     path: /projects/ai-memory/
@@ -36,32 +36,32 @@ projects:
 legacy:
   LOL-Analysis:
     title: 英雄联盟：比赛预测与英雄聚类
-    summary: 使用职业赛事数据比较胜负预测模型，分析英雄特征与阵容表现。
+    summary: 用职业联赛数据试着从阵容猜胜负，顺便给打法相近的英雄分了个组。
     image: /images/lol/lol11.jpg
     category: 游戏分析
     refresh_path: /projects/league-of-legends/
   Hey-Tea-Operation-Simulation:
     title: 喜茶：线上与线下订单的服务顺序
-    summary: 用离散事件模拟比较排队与订单处理策略。
+    summary: 用离散事件模拟算了算，线上和门店订单怎么排先后，队伍才不会越排越长。
     image: /images/tea/tea0.jpg
     category: 运营模拟
   LSTM-Prediction-on-Private-Equity:
     title: 私募基金现金流预测
-    summary: 私募基金现金流的序列特征分析与LSTM预测。
+    summary: 试着拿几种 LSTM 结构，结合宏观特征去预测私募基金的现金流。
     category: 时间序列
   NBA-Database-Design:
     title: NBA 数据库与查询应用
-    summary: 使用PostgreSQL和Flask开发NBA数据库与查询应用。
+    summary: 用 PostgreSQL 和 Flask 搭了个 NBA 资料库和查询小站。
     category: 数据应用
   Election-Prediction:
     title: 美国选举预测
-    summary: 结合人口特征与文本信息，分析美国选举结果。
+    summary: 结合人口统计和社交媒体文本，在 2019 年试着预测过一次美国大选（后来没猜中）。
     category: 预测建模
   Tools-Squirrel:
     title: 中央公园松鼠观察记录
-    summary: 使用Django管理中央公园松鼠观察记录，提供地图展示。
+    summary: 用 Django 做了个中央公园松鼠观察记录站，能导入数据也能在地图上看分布。
     category: Web 应用
   NBA-Shot-Prediction:
     title: NBA 投篮预测
-    summary: 分析投篮位置等特征，比较分类模型与特征选择方法。
+    summary: 拿投篮位置、时间这些场上信息，比了比几种分类模型能不能猜中这球进不进。
     category: 体育分析

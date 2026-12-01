@@ -93,7 +93,7 @@ def main():
     about = (OUT/'about/index.html').read_text(encoding='utf-8')
     assert 'New York, NY' not in about and 'technically sophisticated' not in about
     lol = (OUT/'projects/league-of-legends/index.html').read_text(encoding='utf-8')
-    assert all(s in lol for s in ['56.17%', '55.15%', '1,273', '1,621', '50.6%', '36.5%'])
+    assert all(s in lol for s in ['56.2%', '55.2%', '1273', '1621', '2138', '50.6%', '36.5%'])
     for route in ('projects/league-of-legends/index.html', 'en/projects/league-of-legends/index.html'):
         project = (OUT / route).read_text(encoding='utf-8')
         lang = 'en' if route.startswith('en/') else 'zh'
@@ -101,7 +101,7 @@ def main():
         replay = f'/site-assets/league-draft/index.html?lang={lang}#replay'
         assert replay in project and f'?lang={lang}#demo' in project
         assert 'LOL-Analysis/' in project and '?lang=' + lang + '#method' in project
-        assert '62.31%' in project and '58.98%' in project
+        assert '62.3%' in project and '59.0%' in project
         assert '/site-assets/league-draft/source.zip' in project
         for listing in ('index.html', 'projects/index.html'):
             cards = (OUT/prefix/listing).read_text(encoding='utf-8')

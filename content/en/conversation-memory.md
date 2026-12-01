@@ -1,38 +1,38 @@
 ---
 title: Conversation records and current state
-description: Original sources, message indexes, current state and source version checks.
+description: Why I split raw notes, message indexes, and current state into three layers—and added version checks on top.
 date: 2026-10-27
 kind: Development note
 ---
 
-Long-running conversations need both original material and the latest decisions. Older records help verify specific wording; current state helps recover progress. They contain different information and change at different rates.
+Working with AI across long-running projects runs into a predictable tension: you want to keep the exact original wording (so you can verify what you actually meant months later), while still needing a short snapshot of where things stand right now. Those two things change at completely different speeds, and stuffing them into one rolling summary turns messy fast.
 
-The [memory tool](/projects/ai-memory/) uses file layers and version checks to handle conversation imports, source updates and reading records.
+For the [memory tool](/projects/ai-memory/), I split storage into three layers and put a version check on top so importing files, noticing edits, and updating conclusions stay cleanly separated.
 
-## Information layers
+## Why three layers
 
 | Layer | Purpose |
 |---|---|
-| Original material | Preserve specific wording for reading and verification |
-| Message index | Record sources, message locations and import progress |
-| Current state | Summarize recent decisions, project progress and open questions |
+| Original material | Keep exact wording intact whenever I need to verify what was actually said |
+| Message index | Track source paths, offsets, and incremental import state |
+| Current state | Hold recent decisions, active progress, and open questions for fast pickup |
 
-When project scope changes, current state needs an update. The original discussion remains available to explain why it changed.
+When a project changes direction, I update the current state—while the earlier discussion stays untouched so I can still trace why I changed my mind.
 
-## Version checks
+## Why version checks matter
 
-Each source receives a SHA256 fingerprint. Reading records link to a source ID and a specific version. When a scan detects a change, the source returns to the reading queue.
+Relying on timestamps or vague "already read" flags breaks quickly once files keep evolving. Instead, every source gets a SHA-256 fingerprint, and every reading record points to a specific source ID plus that exact hash. The moment a file changes, the next scan puts it straight back into the review queue.
 
-The program checks the version again when a reading record is submitted. An old record is rejected after the source changes, preventing new material from being marked as processed.
+When a reading record is submitted, the tool checks the hash again. If the file changed in the meantime, the stale record is rejected so fresh edits can't silently pass as "already handled."
 
-## Reading and updating
+## Separating indexing from actually reading
 
-A maintainer reads changed material, decides which progress or conclusions it affects, and updates current state. The program records the processed source version and output files.
+The scanner only surfaces what changed—it doesn't guess what the change means. Updating state is a separate step: read the diff, decide whether it alters any prior conclusion, update the state files, and log which source versions and outputs were involved.
 
-These records support separate checks: whether material was imported, whether that version was read, and whether current state was updated.
+That keeps three checks distinct: was the file imported, was this exact version read, and was current state updated? Running an index refresh never gets mistaken for understanding what changed.
 
-## Public example
+## What the public example shows
 
-The repository uses two fictional sources to demonstrate the first scan, registration of read versions and a source update. In the third step, one source changes and the old record is submitted to test version validation.
+The repository walks through the full loop with two fictional notes: initial scan into the queue, signing off both versions to clear it, then editing one note and submitting the old reading record to watch version validation block it.
 
-Original text, indexes and state remain local files. SQLite records file locations and deduplication information for inspecting the import process.
+Raw text, indexes, and state all stay as plain local files, with SQLite tracking file offsets and deduplication so every import step stays easy to inspect.
